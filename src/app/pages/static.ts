@@ -106,13 +106,13 @@ import { Api, Listing } from '../core/api';
   .pnl li{position:relative;padding-left:16px;font-size:13px;color:#d5d5de;line-height:1.5}
   .pnl li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
   .pnl:nth-child(2) li::before{background:#6f6f7b}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#14131b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--acc-2)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#16206a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--acc-2)}
   .stacklist{margin-top:4px}
 
   .credits{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:12px}
   .credits li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);padding:10px 12px}
   .credits img{width:52px;height:38px;object-fit:cover;border-radius:6px}
-  .ct{font-size:12.5px;font-weight:600;color:#e4e4ea;line-height:1.35;margin:0}
+  .ct{font-size:12.5px;font-weight:600;color:#dfe6ff;line-height:1.35;margin:0}
   .clink{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--acc-2);white-space:nowrap}
   .clink svg{width:11px;height:11px}
   .clink:hover{color:#fff}

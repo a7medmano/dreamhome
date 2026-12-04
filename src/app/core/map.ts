@@ -11,7 +11,7 @@ export function makeMap(el: HTMLElement, center: [number, number], zoom: number)
 
 export const pin = (m: L.Map, lat: number, lng: number, label?: string) => {
   const mk = L.circleMarker([lat, lng], {
-    radius: 9, color: '#c4b5fd', weight: 2, fillColor: '#8b5cf6', fillOpacity: 1,
+    radius: 9, color: '#ffd27a', weight: 2, fillColor: '#f5a623', fillOpacity: 1,
   }).addTo(m);
   if (label) mk.bindPopup(label);
   return mk;

@@ -46,14 +46,14 @@ import { Store, money } from '../core/store';
   </article>`,
   styles: [`
   .pc{position:relative;display:flex;flex-direction:column;overflow:hidden;height:100%}
-  .ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0e0e13}
+  .ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#111a5c}
   .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .4s}
   .pc:hover .ph img{transform:scale(1.05)}
   .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 100%)}
   .badge{position:absolute;top:12px;left:12px;z-index:1;background:rgba(0,0,0,.62);border:1px solid var(--line-2);backdrop-filter:blur(8px);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:var(--pill)}
   .fav{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
   .fav svg{width:18px;height:18px}
-  .fav:hover{background:rgba(139,92,246,.9);transform:scale(1.06)}
+  .fav:hover{background:rgba(245,166,35,.9);transform:scale(1.06)}
   .fav.on{color:#fff;background:var(--acc);border-color:var(--acc-2)}
 
   .body{padding:16px 16px 14px;display:flex;flex-direction:column;flex:1;gap:6px}

@@ -219,14 +219,14 @@ import { Card } from './card';
   .back:hover{color:#fff}
 
   .dhead{display:flex;flex-direction:column;gap:14px}
-  .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-2);border:1px solid rgba(139,92,246,.45);background:rgba(139,92,246,.12);padding:5px 10px;border-radius:var(--pill);margin-bottom:10px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-2);border:1px solid rgba(245,166,35,.45);background:rgba(245,166,35,.12);padding:5px 10px;border-radius:var(--pill);margin-bottom:10px}
   .dtitle h1{margin:0}
   .loc{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5px;margin-top:8px}
   .loc svg{width:14px;height:14px;color:var(--acc)}
   .acts{display:flex;flex-wrap:wrap;gap:8px}
 
   .gallery{margin:20px 0 26px}
-  .main{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#0b0b0e;cursor:zoom-in}
+  .main{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#141c55;cursor:zoom-in}
   .main img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s var(--ease)}
   .main:hover img{transform:scale(1.02)}
   .count{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.66);border:1px solid var(--line-2);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:var(--pill)}
@@ -257,9 +257,9 @@ import { Card } from './card';
   .specs dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
   .specs dd{margin:3px 0 0;font-weight:600;color:#fff;font-size:14px;text-transform:capitalize}
   .am .chip{font-size:12.5px}
-  .addr{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#e4e4ea;margin-bottom:12px;line-height:1.5}
+  .addr{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#dfe6ff;margin-bottom:12px;line-height:1.5}
   .addr svg{width:15px;height:15px;flex:0 0 auto;color:var(--acc);margin-top:3px}
-  .map{height:280px;border-radius:var(--r);border:1px solid var(--line);z-index:0;background:#0b0b0e}
+  .map{height:280px;border-radius:var(--r);border:1px solid var(--line);z-index:0;background:#141c55}
   .mt{margin-top:10px}
 
   .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px}
@@ -272,7 +272,7 @@ import { Card } from './card';
   .agent{padding:16px}
   .arow{display:flex;align-items:center;gap:12px}
   .arow b{font-family:var(--ff-d);font-size:16px;font-weight:800;color:#fff}
-  .av{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#3b0f7a);color:#fff;border:1px solid rgba(196,181,253,.4)}
+  .av{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffbf47,#c77d0a);color:#fff;border:1px solid rgba(196,181,253,.4)}
   .av svg{width:22px;height:22px}
   .adesk{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 

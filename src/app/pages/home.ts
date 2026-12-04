@@ -148,7 +148,7 @@ import { Card } from './card';
       <h2 class="h2">Three things this build actually does</h2>
       <div class="feat">
         <article class="card fc">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="9" cy="6" r="2" fill="#0b0b0e"/><circle cx="15" cy="12" r="2" fill="#0b0b0e"/><circle cx="12" cy="18" r="2" fill="#0b0b0e"/></svg></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="9" cy="6" r="2" fill="#141c55"/><circle cx="15" cy="12" r="2" fill="#141c55"/><circle cx="12" cy="18" r="2" fill="#141c55"/></svg></span>
           <h3 class="h3">Filter on what matters</h3>
           <p>Price, size, bedrooms, bathrooms, type and furnished, plus an area search that geocodes through OpenStreetMap Nominatim and filters within 30 km.</p>
         </article>
@@ -183,22 +183,22 @@ import { Card } from './card';
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
   .hero-bg{position:absolute;inset:0;z-index:-1}
   .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.9) contrast(1.03) brightness(.9)}
-  .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.62) 42%,#000 100%)}
-  .glow{position:absolute;width:min(720px,120vw);height:min(720px,120vw);right:-25%;top:-30%;border-radius:50%;filter:blur(110px);background:rgba(139,92,246,.34)}
+  .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,64,.35) 0%,rgba(11,18,64,.6) 42%,#0b1240 100%)}
+  .glow{position:absolute;width:min(720px,120vw);height:min(720px,120vw);right:-25%;top:-30%;border-radius:50%;filter:blur(110px);background:rgba(245,166,35,.34)}
   .mesh{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 5%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 30%,#000 5%,transparent 65%)}
   .hero-in{position:relative;padding-block:56px 40px}
   h1{margin:16px 0 0;text-shadow:0 10px 60px rgba(0,0,0,.6)}
   .lede{max-width:52ch}
 
-  .search{margin-top:28px;display:grid;gap:12px;background:rgba(10,9,15,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .seg{display:inline-flex;background:#0a0a0f;border:1px solid var(--line);border-radius:var(--pill);padding:4px;gap:2px;align-self:start}
+  .search{margin-top:28px;display:grid;gap:12px;background:rgba(13,22,80,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .seg{display:inline-flex;background:#0d1650;border:1px solid var(--line);border-radius:var(--pill);padding:4px;gap:2px;align-self:start}
   .seg button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:13px;padding:9px 16px;border-radius:var(--pill);cursor:pointer;transition:background .2s,color .2s}
   .seg button:hover{color:#fff}
-  .seg button.on{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;box-shadow:0 0 18px rgba(139,92,246,.35)}
+  .seg button.on{background:linear-gradient(135deg,#ffbf47,#f5a623);color:#16203c;box-shadow:0 0 18px rgba(245,166,35,.35)}
   .go{width:100%;height:46px}
   .quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:12.5px;color:var(--mut)}
   .quick span{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:#6f6f7b;margin-right:2px}
-  .quick a{border:1px solid var(--line);border-radius:var(--pill);padding:5px 11px;color:#e4e4ea;background:rgba(0,0,0,.4);transition:border-color .2s,color .2s}
+  .quick a{border:1px solid var(--line);border-radius:var(--pill);padding:5px 11px;color:#dfe6ff;background:rgba(0,0,0,.4);transition:border-color .2s,color .2s}
   .quick a:hover{border-color:var(--acc);color:#fff}
 
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-1px}
@@ -218,17 +218,17 @@ import { Card } from './card';
   .city span{font-size:12px;color:var(--mut)}
   .city i{position:absolute;top:14px;right:14px;color:var(--acc);opacity:.55;transition:opacity .2s,transform .25s}
   .city i svg{width:15px;height:15px;display:block}
-  .city:hover{border-color:rgba(139,92,246,.6);transform:translateY(-3px);background:#100d18}
+  .city:hover{border-color:rgba(245,166,35,.6);transform:translateY(-3px);background:#18236a}
   .city:hover i{opacity:1;transform:translate(2px,-2px)}
 
   .feat{display:grid;gap:14px;margin-top:24px}
   .fc{padding:22px}
   .fc h3{margin-bottom:8px}
   .fc p{font-size:14px;color:var(--mut)}
-  .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(139,92,246,.45);background:rgba(139,92,246,.12);color:var(--acc-2);margin-bottom:14px}
+  .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(245,166,35,.45);background:rgba(245,166,35,.12);color:var(--acc-2);margin-bottom:14px}
   .ico svg{width:20px;height:20px}
 
-  .cta-band{display:flex;flex-direction:column;gap:20px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;background:radial-gradient(circle at 85% 0,rgba(139,92,246,.28),transparent 58%),#050507}
+  .cta-band{display:flex;flex-direction:column;gap:20px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;background:radial-gradient(circle at 85% 0,rgba(245,166,35,.28),transparent 58%),#090e33}
 
   @media(min-width:600px){
     .stats{grid-template-columns:repeat(4,1fr)}

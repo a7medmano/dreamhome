@@ -187,7 +187,7 @@ const PAGE = 12;
 
   .fbtn{display:flex;align-items:center;gap:9px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer;color:#fff}
   .fbtn svg{width:17px;height:17px;color:var(--acc-2)}
-  .fbtn .badge{font-style:normal;background:rgba(139,92,246,.22);border:1px solid rgba(139,92,246,.45);color:var(--acc-2);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
+  .fbtn .badge{font-style:normal;background:rgba(245,166,35,.22);border:1px solid rgba(245,166,35,.45);color:var(--acc-2);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
   .fbtn .chev{margin-left:auto;color:var(--mut);transition:transform .25s}
   .fbtn .chev svg{width:16px;height:16px;color:var(--mut)}
   .fbtn .chev.up{transform:rotate(180deg)}
@@ -196,29 +196,29 @@ const PAGE = 12;
   .filters.closed{display:none}
   .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .fgrid .loc,.fgrid .wide{grid-column:1/-1}
-  .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#e4e4ea;cursor:pointer;margin-right:auto}
+  .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#dfe6ff;cursor:pointer;margin-right:auto}
   .factions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
   .fcount{font-size:13px;color:var(--mut)}
   .fcount b{color:#fff}
 
-  .sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:#12111a;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 20px 40px rgba(0,0,0,.6);max-height:240px;overflow:auto}
+  .sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:#16203c;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 20px 40px rgba(0,0,0,.6);max-height:240px;overflow:auto}
   .sugg li + li{border-top:1px solid var(--line)}
-  .sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 13px;font-size:13px;color:#e4e4ea;cursor:pointer;line-height:1.4}
-  .sugg button:hover{background:rgba(139,92,246,.16);color:#fff}
+  .sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 13px;font-size:13px;color:#dfe6ff;cursor:pointer;line-height:1.4}
+  .sugg button:hover{background:rgba(245,166,35,.16);color:#fff}
   .hint{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);margin-top:5px;font-style:normal}
 
   .active{margin-top:12px}
-  .active .chip{background:rgba(139,92,246,.14)}
+  .active .chip{background:rgba(245,166,35,.14)}
 
   .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
   .count{font-size:13.5px;color:var(--mut)}
   .count b{color:#fff}
   .range{color:#6f6f7b}
   .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .seg{display:inline-flex;background:#0a0a0f;border:1px solid var(--line);border-radius:var(--pill);padding:3px}
+  .seg{display:inline-flex;background:#0d1650;border:1px solid var(--line);border-radius:var(--pill);padding:3px}
   .seg button{border:0;background:none;color:var(--mut);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:var(--pill);cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
   .seg button:hover{color:#fff}
-  .seg button.on{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff}
+  .seg button.on{background:linear-gradient(135deg,#ffbf47,#f5a623);color:#16203c}
   .sortsel{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
   .sortsel select{width:auto;min-width:170px;padding:9px 34px 9px 12px;font-size:13px;text-transform:none;letter-spacing:0;font-weight:600}
 
@@ -231,17 +231,17 @@ const PAGE = 12;
   .layout.map-only .map{height:calc(100vh - 240px);min-height:420px}
   .maphead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);padding:0 2px 8px}
   .maphead button{background:none;border:0;color:var(--acc-2);font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .map{height:340px;border-radius:var(--r);border:1px solid var(--line);z-index:0;background:#0b0b0e}
+  .map{height:340px;border-radius:var(--r);border:1px solid var(--line);z-index:0;background:#141c55}
 
   .empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:48px 20px;border:1px dashed var(--line);border-radius:var(--r-lg)}
   .empty p{color:var(--mut);font-size:14px;max-width:34ch}
-  .eico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--acc-2);background:rgba(139,92,246,.1)}
+  .eico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--acc-2);background:rgba(245,166,35,.1)}
   .eico svg{width:22px;height:22px}
 
   .pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:24px}
-  .pager button{min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#e4e4ea;font-weight:700;font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
-  .pager button:hover:not(:disabled){border-color:var(--acc);background:#15121d}
-  .pager button.on{background:linear-gradient(135deg,#7c3aed,#4c1d95);border-color:var(--acc);color:#fff}
+  .pager button{min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#dfe6ff;font-weight:700;font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
+  .pager button:hover:not(:disabled){border-color:var(--acc);background:#1b2a6b}
+  .pager button.on{background:linear-gradient(135deg,#ffbf47,#f5a623);border-color:var(--acc);color:#16203c}
   .pager button:disabled{opacity:.35;cursor:not-allowed}
   .pager svg{width:16px;height:16px}
   .note{margin-top:20px}

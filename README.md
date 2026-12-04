@@ -2,13 +2,13 @@
 
 Built: 2026
 
-A property browsing front end for Egypt, built with Angular. Filters that combine, five sorts, pagination, a map view, a detail page per listing, saved listings and a three-way compare. English UI, dark theme with a violet accent.
+A property browsing front end for Egypt, built with Angular. Filters that combine, five sorts, pagination, a map view, a detail page per listing, saved listings and a three-way compare. English UI, dark navy theme with an amber accent.
 
 **The listings are a labelled sample dataset, not a live feed.** 60 listings across Cairo, Giza, Alexandria, North Coast, Red Sea and South Sinai, with coordinates in real areas. Prices, sizes and agent desks are invented sample content and say so in the UI. The photos are free-licensed images of Egyptian buildings from Wikimedia Commons, credited on the About page; they illustrate a listing type, not the specific property.
 
 ## Live URL
 
-No production URL is assigned yet; deployment is pending the owner's decision. A private preview build exists at https://dreamhome-preview-b923bca3.surge.sh (a static host, may be taken down).
+https://dreamhome-ahmed.vercel.app/
 
 ## Stack
 
