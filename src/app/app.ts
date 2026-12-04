@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, effect, inject, signal } from '@angular/core';
 import { Store } from './core/store';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -134,16 +135,17 @@ export class App {
   open = signal(false);
   scrolled = signal(false);
   s = inject(Store);
+  private doc = inject(DOCUMENT);
 
   constructor() {
     effect(() => {
       const isOpen = this.open();
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      this.doc.body.style.overflow = isOpen ? 'hidden' : '';
     });
   }
 
   @HostListener('window:scroll')
-  onScroll() { this.scrolled.set(window.scrollY > 8); }
+  onScroll() { this.scrolled.set(this.doc.defaultView!.scrollY > 8); }
 
   @HostListener('document:keydown.escape')
   onEsc() { this.open.set(false); }

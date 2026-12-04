@@ -3,9 +3,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { combineLatest, map, switchMap } from 'rxjs';
-import { Api } from '../core/api';
+import { Api, photoSrcset } from '../core/api';
 import { Store, money } from '../core/store';
-import { makeMap, pin } from '../core/map';
+import { loadLeaflet, makeMap, pin } from '../core/map';
 import { Card } from './card';
 
 @Component({
@@ -55,7 +55,7 @@ import { Card } from './card';
 
       <section class="gallery" aria-label="Photos">
         <button type="button" class="main" (click)="lb.set(true)" [attr.aria-label]="'Open photo ' + (idx() + 1) + ' full screen'">
-          <img [src]="p()!.images[idx()]" [alt]="p()!.title + ' — photo ' + (idx() + 1)" decoding="async">
+          <img [src]="p()!.images[idx()]" [srcset]="srcset(p()!.images[idx()])" sizes="(max-width:1000px) 100vw, 1000px" width="980" height="735" [alt]="p()!.title + ' — photo ' + (idx() + 1)" decoding="async" fetchpriority="high">
           @if(p()!.images.length > 1){<span class="count">{{ idx() + 1 }} / {{ p()!.images.length }}</span>}
           <span class="zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
@@ -65,7 +65,7 @@ import { Card } from './card';
         <div class="thumbs">
           @for(im of p()!.images; track $index){
             <button type="button" [class.on]="$index === idx()" (click)="idx.set($index)" [attr.aria-label]="'Photo ' + ($index + 1)">
-              <img [src]="im" alt="" loading="lazy">
+              <img [src]="im" [srcset]="srcset(im)" sizes="120px" width="980" height="735" alt="" loading="lazy" decoding="async">
             </button>
           }
         </div>
@@ -205,7 +205,7 @@ import { Card } from './card';
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m14 6-6 6 6 6"/></svg>
       </button>
       }
-      <img [src]="p()!.images[idx()]" alt="" (click)="$event.stopPropagation()">
+      <img [src]="p()!.images[idx()]" [srcset]="srcset(p()!.images[idx()])" sizes="100vw" width="980" height="735" alt="" (click)="$event.stopPropagation()">
       @if(p()!.images.length > 1){
       <button type="button" class="nav r" (click)="step(1); $event.stopPropagation()" aria-label="Next photo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg>
@@ -319,6 +319,7 @@ import { Card } from './card';
   }`]
 })
 export class Detail {
+  protected readonly srcset = photoSrcset;
   private api = inject(Api);
   private route = inject(ActivatedRoute);
   s = inject(Store);
@@ -357,8 +358,10 @@ export class Detail {
     const p = this.p();
     if (e && p && this.made !== p.id) {
       this.made = p.id;
-      const m = makeMap(e.nativeElement, [p.lat, p.lng], 14);
-      pin(m, p.lat, p.lng, p.title).openPopup();
+      loadLeaflet().then(L => {
+        const m = makeMap(L, e.nativeElement, [p.lat, p.lng], 14);
+        pin(L, m, p.lat, p.lng, p.title).openPopup();
+      });
       this.addr.set(undefined);
       this.api.reverse(p.lat, p.lng).subscribe(a => this.addr.set(a));
     }

@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Listing } from '../core/api';
+import { Listing, photoSrcset } from '../core/api';
 import { Store, money } from '../core/store';
 
 @Component({
@@ -9,7 +9,7 @@ import { Store, money } from '../core/store';
   template: `
   <article class="card pc">
     <a class="ph" [routerLink]="['/properties', p().id]" [attr.aria-label]="p().title + ' — view listing'">
-      <img [src]="p().images[0]" [alt]="p().title" loading="lazy" decoding="async">
+      <img [src]="p().images[0]" [srcset]="srcset(p().images[0])" sizes="(max-width:640px) calc(100vw - 32px), (max-width:1024px) 50vw, 400px" width="980" height="735" [alt]="p().title" loading="lazy" decoding="async">
       <span class="badge">{{ p().purpose === 'rent' ? 'For rent' : 'For sale' }}</span>
     </a>
 
@@ -79,6 +79,7 @@ import { Store, money } from '../core/store';
   .view:hover svg{transform:translateX(3px)}`]
 })
 export class Card {
+  protected readonly srcset = photoSrcset;
   p = input.required<Listing>();
   s = inject(Store);
   money = money;

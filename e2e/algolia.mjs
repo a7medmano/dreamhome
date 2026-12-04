@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const U=process.env.BASE||'http://localhost:4312';const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-gpu'],headless:'new'});
+const p=await b.newPage();await p.setViewport({width:1440,height:900});
+const errs=[],calls=[];
+p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160))});p.on('pageerror',e=>errs.push('PE '+e.message.slice(0,150)));
+p.on('response',r=>{if(r.url().includes('algolia.net'))calls.push(r.status())});
+await p.goto(U+'/properties',{waitUntil:'networkidle2'});await sleep(1500);
+const cnt=()=>p.$eval('.count',e=>e.textContent.replace(/\s+/g,' ').trim());
+await p.type('input[name=kw]','zamalek studo');await sleep(1800);
+console.log('typo query "zamalek studo" ->',await cnt(),'| algolia responses',calls);
+console.log('first card title',await p.$eval('.pc h3',e=>e.textContent.trim()));
+await p.screenshot({path:'/downloads/dh-upgrade/algolia-typo-1440.png'});
+errs.length?console.log('errors',errs):console.log('errors []');await b.close();

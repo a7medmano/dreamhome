@@ -1,18 +1,15 @@
-import { Component, ElementRef, ViewChild, computed, effect, inject, signal, AfterViewInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, ElementRef, ViewChild, computed, effect, inject, signal, untracked, AfterViewInit, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of, Subscription } from 'rxjs';
 import { Api, Place } from '../core/api';
-import { Store, money } from '../core/store';
+import { money } from '../core/store';
+import { Filters, SearchStore, SortKey, View } from '../core/search.store';
 import { Card } from './card';
-import { L, makeMap, pin } from '../core/map';
+import type * as Leaflet from 'leaflet';
+import { LeafletNs, loadLeaflet, makeMap, pin } from '../core/map';
 
-const km = (a: number, b: number, c: number, d: number) => {
-  const r = Math.PI / 180, x = (d - b) * r * Math.cos(((a + c) / 2) * r), y = (c - a) * r;
-  return 6371 * Math.sqrt(x * x + y * y);
-};
-const PAGE = 12;
+let visited = false;
 
 @Component({
   selector: 'app-properties',
@@ -22,7 +19,7 @@ const PAGE = 12;
     <header class="phead">
       <p class="kicker">Search</p>
       <h1 class="h2">Every listing, in one place</h1>
-      <p class="lede">Eight filters, five sorts and a map. Everything runs on the sample dataset of {{ totalCount() }} listings; maps and area search are live OpenStreetMap.</p>
+      <p class="lede">Eight filters, five sorts and a map. Everything runs on the sample dataset of {{ total() }} listings; maps and area search are live OpenStreetMap.</p>
     </header>
 
     <button type="button" class="fbtn" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="filters">
@@ -94,6 +91,27 @@ const PAGE = 12;
           <input type="number" [ngModel]="size()" (ngModelChange)="set(size, $event)" name="s" min="0" placeholder="0">
         </label>
       </div>
+      <div class="adv">
+        <label class="field kw">
+          <span>Keyword</span>
+          <input type="search" [ngModel]="q()" (ngModelChange)="set(q, $event)" name="kw" placeholder="Title, area or amenity" autocomplete="off">
+        </label>
+        <label class="field yr">
+          <span>Built in or after</span>
+          <select [ngModel]="year()" (ngModelChange)="set(year, $event)" name="yr">
+            <option [ngValue]="null">Any year</option>
+            @for(y of years(); track y){<option [ngValue]="y">{{ y }}</option>}
+          </select>
+        </label>
+        <fieldset class="am">
+          <legend>Must have all of</legend>
+          <div class="chips">
+            @for(a of amenityOptions(); track a){
+              <button type="button" class="chip" [class.on]="amenities().includes(a)" (click)="st.toggleAmenity(a)" [attr.aria-pressed]="amenities().includes(a)">{{ a }}</button>
+            }
+          </div>
+        </fieldset>
+      </div>
       <div class="factions">
         <label class="check">
           <input type="checkbox" [ngModel]="furn()" (ngModelChange)="set(furn, $event)" name="f">
@@ -114,8 +132,8 @@ const PAGE = 12;
 
     <div class="toolbar">
       <p class="count">
-        @if(!data()){<span class="loading-note"><span class="dot"></span> Loading listings…</span>}
-        @else {<b>{{ shown().length }}</b> of {{ totalCount() }} properties@if(shown().length){<span class="range"> · {{ from() + 1 }}–{{ to() }}</span>}}
+        @if(!st.data()){<span class="loading-note"><span class="dot"></span> Loading listings…</span>}
+        @else {<b>{{ shown().length }}</b> of {{ total() }} properties@if(shown().length){<span class="range"> · {{ from() + 1 }}–{{ to() }}</span>}}
       </p>
 
       <div class="tools">
@@ -140,7 +158,7 @@ const PAGE = 12;
     <div class="layout" [class.grid-only]="view()==='grid'" [class.map-only]="view()==='map'">
       <div class="list">
         <div class="grid-cards">
-          @if(!data()){ @for(i of [1,2,3,4,5,6]; track i){<div class="skel cs"></div>} }
+          @if(!st.data()){ @for(i of [1,2,3,4,5,6]; track i){<div class="skel cs"></div>} }
           @else {
             @for(p of pageItems(); track p.id){<app-card [p]="p"/>}
             @empty {
@@ -197,6 +215,12 @@ const PAGE = 12;
   .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .fgrid .loc,.fgrid .wide{grid-column:1/-1}
   .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#dfe6ff;cursor:pointer;margin-right:auto}
+  .adv{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .am{border:0;min-width:0}
+  .am legend{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+  .am .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .am .chip{cursor:pointer;font-family:inherit}
+  @media(min-width:900px){.adv{grid-template-columns:1fr 200px;align-items:end}.am{grid-column:1/-1}}
   .factions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
   .fcount{font-size:13px;color:var(--mut)}
   .fcount b{color:#fff}
@@ -268,92 +292,68 @@ export class Properties implements AfterViewInit, OnDestroy {
   private api = inject(Api);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  s = inject(Store);
+  st = inject(SearchStore);
 
-  data = toSignal(this.api.listings());
-  totalCount = computed(() => this.data()?.length ?? 0);
-  types = computed(() => [...new Set((this.data() ?? []).map(x => x.type))].sort());
+  private fld<K extends keyof Filters>(k: K) {
+    const f = (() => this.st[k]()) as (() => Filters[K]) & { set: (v: Filters[K]) => void };
+    f.set = (v: Filters[K]) => this.st.setFilter(k, (v === undefined ? (null as any) : v) as Filters[K]);
+    return f;
+  }
+  q = this.fld('q'); purpose = this.fld('purpose'); type = this.fld('type'); city = this.fld('city'); area = this.fld('area');
+  min = this.fld('min'); max = this.fld('max'); beds = this.fld('beds'); baths = this.fld('baths'); size = this.fld('size');
+  year = this.fld('year'); furn = this.fld('furn');
+  sort = Object.assign(() => this.st.sort(), { set: (v: SortKey) => this.st.setSort(v) });
+  amenities = this.st.amenities;
+  view = this.st.view;
+  center = this.st.center;
+  page = this.st.page;
+  shown = this.st.shown; pageItems = this.st.pageItems; pages = this.st.pages; from = this.st.from; to = this.st.to;
+  total = this.st.total; types = this.st.types; cities = this.st.cities; years = this.st.years;
+  amenityOptions = this.st.amenityOptions; activeCount = this.st.activeCount;
+  pageNums = computed(() => Array.from({ length: this.pages() }, (_, i) => i + 1));
 
-  private q = this.route.snapshot.queryParamMap;
-  purpose = signal(this.q.get('purpose') || '');
-  type = signal('');
-  city = signal(this.q.get('city') || '');
-  area = signal(this.q.get('area') || '');
-  min = signal<number | null>(this.q.get('min') ? +this.q.get('min')! : null);
-  max = signal<number | null>(this.q.get('max') ? +this.q.get('max')! : null);
-  beds = signal<number | null>(null);
-  baths = signal<number | null>(null);
-  size = signal<number | null>(null);
-  furn = signal(false);
-  sort = signal('new');
-  page = signal(1);
-  view = signal<'grid' | 'split' | 'map'>(typeof window !== 'undefined' && window.innerWidth >= 1000 ? 'split' : 'grid');
   open = signal(typeof window !== 'undefined' ? window.innerWidth >= 900 : false);
-  center = signal<{ lat: number; lng: number } | null>(null);
   sugg = signal<Place[]>([]);
   loadingArea = signal(false);
   private typed = new Subject<string>();
   private sub?: Subscription;
-
-  cities = computed(() => [...new Set((this.data() ?? []).map(x => x.city))].sort());
+  private urlSub?: Subscription;
   label = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-  shown = computed(() => {
-    const d = this.data() ?? [];
-    const a = this.area().trim().toLowerCase();
-    const c = this.center();
-    const r = d.filter(p =>
-      (!this.purpose() || p.purpose === this.purpose()) &&
-      (!this.type() || p.type === this.type()) &&
-      (!this.city() || p.city === this.city()) &&
-      (this.min() == null || p.price >= this.min()!) &&
-      (this.max() == null || p.price <= this.max()!) &&
-      (this.beds() == null || p.beds >= this.beds()!) &&
-      (this.baths() == null || p.baths >= this.baths()!) &&
-      (this.size() == null || p.size >= this.size()!) &&
-      (!this.furn() || p.furnished) &&
-      (c ? km(c.lat, c.lng, p.lat, p.lng) <= 30 : (!a || (p.area + ' ' + p.title + ' ' + p.city).toLowerCase().includes(a))));
-    const s = this.sort();
-    const grp = (x: any, y: any) => (x.purpose === y.purpose ? 0 : x.purpose === 'sale' ? -1 : 1);
-    return [...r].sort((x, y) =>
-      s === 'pa' ? (grp(x, y) || x.price - y.price) :
-      s === 'pd' ? (grp(x, y) || y.price - x.price) :
-      s === 'sd' ? y.size - x.size :
-      s === 'bd' ? y.beds - x.beds :
-      y.year - x.year);
-  });
-
-  pages = computed(() => Math.max(1, Math.ceil(this.shown().length / PAGE)));
-  from = computed(() => (this.page() - 1) * PAGE);
-  to = computed(() => Math.min(this.shown().length, this.from() + PAGE));
-  pageItems = computed(() => this.shown().slice(this.from(), this.to()));
-  pageNums = computed(() => Array.from({ length: this.pages() }, (_, i) => i + 1));
-
-  activeCount = computed(() =>
-    [this.purpose(), this.type(), this.city(), this.area(), this.min(), this.max(), this.beds(), this.baths(), this.size()]
-      .filter(v => v !== '' && v !== null).length + (this.furn() ? 1 : 0));
-
   activeChips = computed(() => {
+    const f = this.st.filters();
     const out: { k: string; t: string }[] = [];
-    if (this.purpose()) out.push({ k: 'purpose', t: this.purpose() === 'sale' ? 'Buy' : 'Rent' });
-    if (this.type()) out.push({ k: 'type', t: this.label(this.type()) });
-    if (this.city()) out.push({ k: 'city', t: this.city() });
-    if (this.area()) out.push({ k: 'area', t: 'Area: ' + this.area() });
-    if (this.min() != null) out.push({ k: 'min', t: 'From ' + money(this.min()!) });
-    if (this.max() != null) out.push({ k: 'max', t: 'Up to ' + money(this.max()!) });
-    if (this.beds() != null) out.push({ k: 'beds', t: this.beds() + '+ beds' });
-    if (this.baths() != null) out.push({ k: 'baths', t: this.baths() + '+ baths' });
-    if (this.size() != null) out.push({ k: 'size', t: this.size() + '+ m²' });
-    if (this.furn()) out.push({ k: 'furn', t: 'Furnished' });
+    if (f.q.trim()) out.push({ k: 'q', t: '"' + f.q.trim() + '"' });
+    if (f.purpose) out.push({ k: 'purpose', t: f.purpose === 'sale' ? 'Buy' : 'Rent' });
+    if (f.type) out.push({ k: 'type', t: this.label(f.type) });
+    if (f.city) out.push({ k: 'city', t: f.city });
+    if (f.area) out.push({ k: 'area', t: 'Area: ' + f.area });
+    if (f.min != null) out.push({ k: 'min', t: 'From ' + money(f.min) });
+    if (f.max != null) out.push({ k: 'max', t: 'Up to ' + money(f.max) });
+    if (f.beds != null) out.push({ k: 'beds', t: f.beds + '+ beds' });
+    if (f.baths != null) out.push({ k: 'baths', t: f.baths + '+ baths' });
+    if (f.size != null) out.push({ k: 'size', t: f.size + '+ m²' });
+    if (f.year != null) out.push({ k: 'year', t: 'Built ' + f.year + '+' });
+    if (f.furn) out.push({ k: 'furn', t: 'Furnished' });
+    f.amenities.forEach(a => out.push({ k: 'am:' + a, t: a }));
     return out;
   });
 
   @ViewChild('map') mapEl!: ElementRef<HTMLElement>;
-  private map?: L.Map;
-  private layer = L.layerGroup();
-  private markers = new Map<number, L.Marker | L.CircleMarker>();
+  private map?: Leaflet.Map;
+  private L?: LeafletNs;
+  private layer?: Leaflet.LayerGroup;
+  private mapReady = signal(false);
+  private markers = new Map<number, Leaflet.Marker | Leaflet.CircleMarker>();
 
   constructor() {
+    const qp = this.route.snapshot.queryParamMap;
+    if (qp.keys.length) this.st.fromQuery(qp);
+    if (!visited) {
+      visited = true;
+      if (typeof window !== 'undefined' && window.innerWidth >= 1000 && !qp.has('view')) this.st.setView('split');
+    }
+
     this.sub = this.typed.pipe(debounceTime(500), distinctUntilChanged(),
       switchMap(v => {
         if (v.trim().length < 3) { this.loadingArea.set(false); return of([]); }
@@ -361,76 +361,74 @@ export class Properties implements AfterViewInit, OnDestroy {
         return this.api.search(v);
       })).subscribe(r => { this.loadingArea.set(false); this.sugg.set(r); });
 
+    // back/forward and pasted links: apply the URL when it differs from the store
+    this.urlSub = this.route.queryParamMap.subscribe(qp => {
+      const cur = this.st.toQuery();
+      const same = Object.keys(cur).every(k => {
+        const a = cur[k], b = qp.getAll(k);
+        return (a === null ? [] : Array.isArray(a) ? a : [a]).join('|') === b.join('|');
+      }) && qp.keys.every(k => k in cur);
+      if (!same) this.st.fromQuery(qp);
+    });
+
+    // keep the URL in step with the store so any filtered view can be shared
+    effect(() => {
+      const q = this.st.toQuery();
+      untracked(() => this.router.navigate(['/properties'], { replaceUrl: true, queryParams: q }));
+    });
+
     effect(() => {
       const list = this.shown();
-      if (!this.map) return;
-      this.layer.clearLayers();
+      if (!this.mapReady()) return;
+      const L = this.L!;
+      this.layer!.clearLayers();
       this.markers.clear();
       list.forEach(p => {
-        const mk = pin(this.map!, p.lat, p.lng);
+        const mk = pin(L, this.map!, p.lat, p.lng);
         mk.bindPopup(
           `<div class="dpop"><b>${this.esc(p.title)}</b><span>${money(p.price)}${p.purpose === 'rent' ? ' /mo' : ''}</span>` +
           `<em>${this.esc(p.area)}, ${this.esc(p.city)}</em>` +
-          `<a href="#/properties/${p.id}">View listing →</a></div>`, { closeButton: false });
-        mk.addTo(this.layer);
+          `<a href="/properties/${p.id}">View listing →</a></div>`, { closeButton: false });
+        mk.addTo(this.layer!);
         this.markers.set(p.id, mk);
       });
       if (list.length && !this.center()) {
         const b = L.latLngBounds(list.map(p => [p.lat, p.lng] as [number, number]));
-        this.map.fitBounds(b.pad(0.18), { maxZoom: 12 });
+        this.map!.fitBounds(b.pad(0.18), { maxZoom: 12 });
       }
     });
   }
 
-  ngAfterViewInit() {
-    this.map = makeMap(this.mapEl.nativeElement, [30.0444, 31.2357], 8);
-    this.layer.addTo(this.map);
+  private destroyed = false;
+  async ngAfterViewInit() {
+    const L = await loadLeaflet();
+    if (this.destroyed) return;
+    this.L = L;
+    this.map = makeMap(L, this.mapEl.nativeElement, [30.0444, 31.2357], 8);
+    this.layer = L.layerGroup().addTo(this.map);
     if (this.center()) this.map.setView([this.center()!.lat, this.center()!.lng], 11);
+    this.mapReady.set(true);
   }
 
-  ngOnDestroy() { this.sub?.unsubscribe(); this.map?.remove(); }
+  ngOnDestroy() { this.destroyed = true; this.sub?.unsubscribe(); this.urlSub?.unsubscribe(); this.map?.remove(); }
 
   private esc(s: string) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!)); }
 
-  set(sig: { set: (v: any) => void }, v: any) { sig.set(v); this.page.set(1); this.syncUrl(); }
-  setView(v: 'grid' | 'split' | 'map') { this.view.set(v); setTimeout(() => this.map?.invalidateSize(), 60); }
+  set(sig: { set: (v: any) => void }, v: any) { sig.set(v); }
+  setView(v: View) { this.st.setView(v); setTimeout(() => this.map?.invalidateSize(), 60); }
   go(n: number) {
-    this.page.set(Math.min(this.pages(), Math.max(1, n)));
+    this.st.setPage(n);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   onArea(v: string) {
-    this.area.set(v); this.center.set(null); this.page.set(1); this.typed.next(v);
-    if (this.map && this.markers.size) {
-      const b = L.latLngBounds(this.shown().map(p => [p.lat, p.lng] as [number, number]));
-      if (this.shown().length) this.map.fitBounds(b.pad(0.18), { maxZoom: 12 });
-    }
+    this.st.setCenter(null, v); this.typed.next(v);
   }
   pick(s: Place) {
-    this.center.set({ lat: +s.lat, lng: +s.lon });
-    this.area.set(s.display_name.split(',')[0]);
-    this.sugg.set([]); this.page.set(1);
+    this.st.setCenter({ lat: +s.lat, lng: +s.lon }, s.display_name.split(',')[0]);
+    this.sugg.set([]);
     this.map?.flyTo([+s.lat, +s.lon], 11);
   }
-  clearArea() { this.area.set(''); this.center.set(null); this.page.set(1); this.sugg.set([]); }
-
-  clear(k: string) {
-    const map: Record<string, any> = { purpose: this.purpose, type: this.type, city: this.city, min: this.min, max: this.max, beds: this.beds, baths: this.baths, size: this.size, furn: this.furn };
-    if (k === 'area') { this.clearArea(); return; }
-    map[k].set(k === 'furn' ? false : (k === 'min' || k === 'max' || k === 'beds' || k === 'baths' || k === 'size' ? null : ''));
-    this.page.set(1);
-  }
-
-  reset() {
-    this.purpose.set(''); this.type.set(''); this.city.set(''); this.clearArea();
-    this.min.set(null); this.max.set(null); this.beds.set(null); this.baths.set(null); this.size.set(null); this.furn.set(false);
-    this.page.set(1);
-    this.router.navigate(['/properties'], { replaceUrl: true });
-  }
-
-  private syncUrl() {
-    this.router.navigate(['/properties'], {
-      replaceUrl: true,
-      queryParams: { purpose: this.purpose() || null, city: this.city() || null, area: this.area() || null },
-    });
-  }
+  clearArea() { this.st.clearOne('area'); this.sugg.set([]); }
+  clear(k: string) { this.st.clearOne(k); this.sugg.set([]); }
+  reset() { this.st.reset(); this.sugg.set([]); }
 }

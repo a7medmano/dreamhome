@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Api, Listing } from '../core/api';
+import { Api, Listing, photoSrcset } from '../core/api';
 
 @Component({
   selector: 'app-about',
@@ -47,7 +47,9 @@ import { Api, Listing } from '../core/api';
           <li class="chip">Angular 22, standalone</li>
           <li class="chip">Signals + computed</li>
           <li class="chip">HttpClient + RxJS</li>
-          <li class="chip">Hash routing</li>
+          <li class="chip">NgRx Signal Store</li>
+          <li class="chip">Angular prerendering (SSG)</li>
+          <li class="chip">Responsive WebP images</li>
           <li class="chip">Leaflet 1.9</li>
           <li class="chip">OpenStreetMap / Nominatim</li>
           <li class="chip">localStorage for saved &amp; compare</li>
@@ -58,7 +60,7 @@ import { Api, Listing } from '../core/api';
         <ul class="credits">
           @for(c of credits(); track c.file){
             <li>
-              <img [src]="'img/' + c.file + '.jpg'" alt="" loading="lazy">
+              <img [src]="'img/' + c.file + '.jpg'" [srcset]="srcset('img/' + c.file + '.jpg')" sizes="140px" width="980" height="735" alt="" loading="lazy" decoding="async">
               <div>
                 <p class="ct">“{{ c.title }}”</p>
                 <p class="small muted">{{ c.artist }} · {{ c.license }}</p>
@@ -135,6 +137,7 @@ import { Api, Listing } from '../core/api';
   }`]
 })
 export class About {
+  protected readonly srcset = photoSrcset;
   private api = inject(Api);
   credits = toSignal(this.api.credits(), { initialValue: [] });
   private listings = toSignal(this.api.listings(), { initialValue: [] as Listing[] });

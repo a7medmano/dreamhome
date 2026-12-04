@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Api } from '../core/api';
+import { Api, photoSrcset } from '../core/api';
 import { Store, money } from '../core/store';
 import { Card } from './card';
 
@@ -87,7 +87,7 @@ export class Favs {
               @for(p of items(); track p.id){
                 <th>
                   <div class="pcol">
-                    <a [routerLink]="['/properties', p.id]" class="pimg"><img [src]="p.images[0]" [alt]="p.title" loading="lazy"></a>
+                    <a [routerLink]="['/properties', p.id]" class="pimg"><img [src]="p.images[0]" [srcset]="srcset(p.images[0])" sizes="180px" width="980" height="735" [alt]="p.title" loading="lazy" decoding="async"></a>
                     <a [routerLink]="['/properties', p.id]" class="pttl">{{ p.title }}</a>
                     <p class="small muted">{{ p.area }}, {{ p.city }}</p>
                     <button type="button" class="rm" (click)="s.toggleCmp(p.id)" [attr.aria-label]="'Remove ' + p.title + ' from compare'">
@@ -158,6 +158,7 @@ export class Favs {
   @media(min-width:700px){.rowhead{width:190px}.pcol{min-width:190px}}`]
 })
 export class Compare {
+  protected readonly srcset = photoSrcset;
   s = inject(Store);
   data = toSignal(inject(Api).listings());
   items = computed(() => this.s.compare().map(id => (this.data() ?? []).find(p => p.id === id)).filter(<T>(x: T | undefined): x is T => !!x));

@@ -11,7 +11,7 @@ import { Card } from './card';
   template: `
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
-      <img src="img/p-290.jpg" alt="">
+      <img src="img/p-290.jpg" srcset="img/p-290-480.webp 480w, img/p-290-980.webp 980w" sizes="100vw" width="980" height="735" alt="" fetchpriority="high" decoding="async">
       <span class="veil"></span>
       <span class="glow"></span>
       <span class="mesh"></span>

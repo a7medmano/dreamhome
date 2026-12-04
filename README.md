@@ -13,36 +13,63 @@ https://dreamhome-ng.vercel.app/
 ## Stack
 
 - Angular ^22.3.0 (standalone components, signals), TypeScript ~6.0.2, built with @angular/build
+- NgRx Signal Store (`@ngrx/signals`) for search state: filters, sort, page, view, map centre, synced to the URL
+- Angular prerendering (SSG) with `@angular/ssr`: every route is rendered to HTML at build time and hydrated in the browser
+- Advanced filtering: keyword search, purpose, type, city, area, price range, beds, baths, size, "built in or after", furnished, and multi-select amenities that must all match
+- Algolia keyword search (optional, see below) with a local fallback
+- Image optimization: 480w and 980w WebP for every photo with `srcset`/`sizes`, explicit width and height, lazy loading, high priority hero
 - HttpClient + RxJS ~7.8 for the JSON data files
-- Hash routing, so the build runs from any static host or subpath
-- Leaflet ^1.9.4 with OpenStreetMap tiles for maps
+- Path routing (real URLs such as `/properties/12`); old `#/` links redirect
+- Leaflet ^1.9.4 with OpenStreetMap tiles, loaded lazily in the browser only
 - Nominatim (OpenStreetMap) for live area search and reverse geocoding
 - localStorage for saved listings and compare
 
-## Run and build
+## Run, build and test
 
 Requires Node.js 20.19+ or 22 and npm 10 (built and tested on Node 22).
 
 ```bash
 npm install
 npm start          # dev server on http://localhost:4200
-npm run build      # production build into dist/dreamhome/browser
+npm run build      # prerendered static site in dist/dreamhome/browser (about 100 s, it renders 63 pages)
+npm test           # unit tests (Vitest): filters, sorting, distance, URL sync, srcset
+npm run serve:dist # serve the build on :4312 with the SPA fallback
+npm run e2e        # browser checks against :4312 (needs Chrome, set CHROME=/path if not /usr/bin/google-chrome)
 ```
-
-The build uses `--base-href ./`, so every asset path is relative. Deploy the contents of `dist/dreamhome/browser` to the root of any static host, or to a subpath, without rebuilding.
 
 ## Deploy
 
-Any static host works: Vercel, Netlify, Cloudflare Pages, GitHub Pages, S3, nginx. Because the app uses hash routing, no rewrite rules are needed for deep links. Two small extras:
+Static output, no server needed. Serve `dist/dreamhome/browser` from the root of a domain (base href is `/`).
 
-- `index.html` can be copied to `200.html` for hosts that use that as a single-page fallback (surge.sh does).
-- No environment variables, API keys or build secrets are required. All data is static JSON in `public/data/`.
+- Prerendered pages are real files (`/properties/12/index.html`). Any other path, such as `/favourites`, `/compare` or a typo, must fall back to `index.csr.html`, which boots the app in the browser.
+- `vercel.json` has that rewrite. On surge.sh copy `index.csr.html` to `200.html`. On Netlify add `/* /index.csr.html 200` to `_redirects`.
+- Old hash links (`/#/properties/5`) are redirected to `/properties/5` by `main.ts`.
+- No secrets are needed. The optional Algolia Search-only key is public by design (see below).
+
+## Algolia search
+
+Live. The keyword box queries an Algolia index (`1-dreamhome_listings`, 60 records) through Algolia's REST API with a Search-only key. Algolia handles typo tolerance and ranking, so "zamalek studo" finds "Studio in Zamalek". The other filters and the sort then run locally on the returned ids. If Algolia is unreachable or the settings are empty, the app falls back to its local keyword match, so search always works.
+
+- Settings: `src/environments/algolia.ts` (`appId`, `searchKey`, `index`). The Search-only key is public by design and can only search. Never put an Admin or Write key in the repo.
+- `scripts/algolia-records.json` holds the 60 records that were uploaded. Re-upload it in the Algolia dashboard (Index, Upload a File) if you change the listings.
+- The Algolia account is on the free Build plan. The records are the same sample listings as the rest of the app.
+
+## SSR notes
+
+- It is prerendering, not a live server: the listings are baked into each page's HTML at build time, so the HTML carries real content without JavaScript, and the browser then hydrates it.
+- Pages for saved and compare are client-rendered because they depend on localStorage.
+- `getPrerenderParams` in `src/app/app.routes.server.ts` reads `public/data/listings.json` to create one page per listing. Adding a listing means rebuilding.
+- The 450 ms artificial delay that shows loading skeletons is applied in the browser only.
 
 ## Project layout
 
 ```
 src/app/core/api.ts       data loading (listings, agents, credits) + Nominatim calls
 src/app/core/store.ts     saved + compare state in localStorage
+src/app/core/search.store.ts  NgRx Signal Store: filters, sort, paging, URL sync (+ spec)
+src/app/core/algolia.ts   optional Algolia keyword search, local fallback
+e2e/                      puppeteer checks (SSR routing, images) and a tiny static server
+scripts/                  Algolia records file
 src/app/core/map.ts       Leaflet map wrapper, OSM tiles
 src/app/pages/home.ts     landing page, search form
 src/app/pages/properties.ts  filters, sorts, pagination, grid / split / map views
@@ -86,3 +113,8 @@ Does nothing real:
 ## Data source
 
 Local static JSON in `public/data/` loaded over HttpClient (with a short artificial delay to show loading states). There is no backend and no listings API.
+
+## Tests
+
+- Unit (`npm test`): 13 Vitest tests for filters, sorting, distance, the Signal Store paging and URL sync, and the srcset helper.
+- Browser (`npm run serve:dist`, then `npm run e2e`): prerendered pages without JavaScript, deep links, legacy hash redirect, fallback routes, image candidates on every page, overflow at 390, 1440 and 2560 px, zero console errors, and a live Algolia typo query (`node e2e/algolia.mjs`).
