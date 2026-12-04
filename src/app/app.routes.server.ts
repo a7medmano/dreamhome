@@ -1,15 +1,13 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 
-/** Ids of the sample listings, read at build time so every detail page is prerendered. */
-function listingIds(): { id: string }[] {
-  const file = join(process.cwd(), 'public', 'data', 'listings.json');
-  return (JSON.parse(readFileSync(file, 'utf8')) as { id: number }[]).map(l => ({ id: String(l.id) }));
-}
-
+/**
+ * Property detail pages render in the browser: prerendering one page per listing
+ * (60 of them) added about 96 seconds to every build for little gain, since the
+ * pages are client data anyway. Deep links are covered by the rewrite in
+ * vercel.json, which serves index.csr.html and lets the router take over.
+ */
 export const serverRoutes: ServerRoute[] = [
-  { path: 'properties/:id', renderMode: RenderMode.Prerender, getPrerenderParams: async () => listingIds() },
+  { path: 'properties/:id', renderMode: RenderMode.Client },
   { path: 'favourites', renderMode: RenderMode.Client },
   { path: 'compare', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Prerender },
