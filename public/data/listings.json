@@ -1,0 +1,2097 @@
+[
+ {
+  "id": 1,
+  "title": "Studio in Fifth Settlement",
+  "city": "Cairo",
+  "area": "New Cairo - Fifth Settlement",
+  "lat": 30.00118,
+  "lng": 31.49253,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 11200,
+  "beds": 1,
+  "baths": 1,
+  "size": 40,
+  "year": 2009,
+  "furnished": false,
+  "amenities": [
+   "Elevator",
+   "Gym",
+   "Kids area",
+   "Storage room"
+  ],
+  "images": [
+   "img/p-085.jpg"
+  ],
+  "agent": 2,
+  "description": "A 40 sqm studio with 1 bedroom and 1 bathroom in Fifth Settlement, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Al_Khartoum_Square_in_Alexandria_-_residential_towers.jpg",
+   "title": "Al Khartoum Square in Alexandria - residential towers.jpg"
+  }
+ },
+ {
+  "id": 2,
+  "title": "Studio in Fifth Settlement",
+  "city": "Cairo",
+  "area": "New Cairo - Fifth Settlement",
+  "lat": 30.01499,
+  "lng": 31.48364,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 10900,
+  "beds": 1,
+  "baths": 1,
+  "size": 40,
+  "year": 2026,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Security",
+   "Maid's room",
+   "Elevator",
+   "Garden",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-088.jpg"
+  ],
+  "agent": 3,
+  "description": "A 40 sqm studio with 1 bedroom and 1 bathroom in Fifth Settlement, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(101).JPG",
+   "title": "Alex 2015 00 (101).JPG"
+  }
+ },
+ {
+  "id": 3,
+  "title": "Studio in Fifth Settlement",
+  "city": "Cairo",
+  "area": "New Cairo - Fifth Settlement",
+  "lat": 30.01218,
+  "lng": 31.48516,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 9500,
+  "beds": 1,
+  "baths": 1,
+  "size": 35,
+  "year": 2026,
+  "furnished": false,
+  "amenities": [
+   "Smart home",
+   "Central A/C",
+   "Swimming pool",
+   "Garden",
+   "Balcony",
+   "Gym",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-095.jpg"
+  ],
+  "agent": 4,
+  "description": "A 35 sqm studio with 1 bedroom and 1 bathroom in Fifth Settlement, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(108).JPG",
+   "title": "Alex 2015 00 (108).JPG"
+  }
+ },
+ {
+  "id": 4,
+  "title": "Townhouse in Katameya",
+  "city": "Cairo",
+  "area": "New Cairo - Katameya",
+  "lat": 29.99316,
+  "lng": 31.4314,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 13120000,
+  "beds": 5,
+  "baths": 5,
+  "size": 230,
+  "year": 2023,
+  "furnished": false,
+  "amenities": [
+   "Central A/C",
+   "Gym",
+   "Parking",
+   "Elevator",
+   "Swimming pool"
+  ],
+  "images": [
+   "img/p-082.jpg"
+  ],
+  "agent": 5,
+  "description": "A 230 sqm townhouse with 5 bedrooms and 5 bathrooms in Katameya, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Slyronit",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_building_in_the_lanes_of_Alexandria_02.jpg",
+   "title": "A building in the lanes of Alexandria 02.jpg"
+  }
+ },
+ {
+  "id": 5,
+  "title": "Townhouse in Katameya",
+  "city": "Cairo",
+  "area": "New Cairo - Katameya",
+  "lat": 29.98781,
+  "lng": 31.42441,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 18900000,
+  "beds": 3,
+  "baths": 3,
+  "size": 310,
+  "year": 2017,
+  "furnished": true,
+  "amenities": [
+   "Kids area",
+   "Swimming pool",
+   "Parking",
+   "Central A/C",
+   "Storage room",
+   "Elevator",
+   "Garden"
+  ],
+  "images": [
+   "img/p-295.jpg"
+  ],
+  "agent": 6,
+  "description": "A 310 sqm townhouse with 3 bedrooms and 3 bathrooms in Katameya, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "KaiAbuSir",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Villa_near_parliament_-_panoramio.jpg",
+   "title": "Old Villa near parliament - panoramio.jpg"
+  }
+ },
+ {
+  "id": 6,
+  "title": "Townhouse in Katameya",
+  "city": "Cairo",
+  "area": "New Cairo - Katameya",
+  "lat": 29.98863,
+  "lng": 31.4388,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 61000,
+  "beds": 4,
+  "baths": 3,
+  "size": 240,
+  "year": 2008,
+  "furnished": false,
+  "amenities": [
+   "Garden",
+   "Gym",
+   "Swimming pool",
+   "Kids area",
+   "Balcony",
+   "Elevator",
+   "Parking",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-083.jpg"
+  ],
+  "agent": 1,
+  "description": "A 240 sqm townhouse with 4 bedrooms and 3 bathrooms in Katameya, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Slyronit",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_building_in_the_lanes_of_Alexandria_03.jpg",
+   "title": "A building in the lanes of Alexandria 03.jpg"
+  }
+ },
+ {
+  "id": 7,
+  "title": "Studio in Zamalek",
+  "city": "Cairo",
+  "area": "Zamalek",
+  "lat": 30.05308,
+  "lng": 31.22292,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2680000,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2009,
+  "furnished": true,
+  "amenities": [
+   "Kids area",
+   "Storage room",
+   "Parking",
+   "Central A/C",
+   "Gym",
+   "Balcony",
+   "Maid's room",
+   "Swimming pool"
+  ],
+  "images": [
+   "img/p-097.jpg"
+  ],
+  "agent": 2,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in Zamalek, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(11).JPG",
+   "title": "Alex 2015 00 (11).JPG"
+  }
+ },
+ {
+  "id": 8,
+  "title": "Studio in Zamalek",
+  "city": "Cairo",
+  "area": "Zamalek",
+  "lat": 30.05963,
+  "lng": 31.22293,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 3110000,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2019,
+  "furnished": false,
+  "amenities": [
+   "Elevator",
+   "Swimming pool",
+   "Smart home",
+   "Parking",
+   "Storage room",
+   "Gym",
+   "Central A/C",
+   "Garden"
+  ],
+  "images": [
+   "img/p-098.jpg"
+  ],
+  "agent": 3,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Zamalek, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(110).JPG",
+   "title": "Alex 2015 00 (110).JPG"
+  }
+ },
+ {
+  "id": 9,
+  "title": "Studio in Zamalek",
+  "city": "Cairo",
+  "area": "Zamalek",
+  "lat": 30.07049,
+  "lng": 31.21157,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2930000,
+  "beds": 1,
+  "baths": 1,
+  "size": 35,
+  "year": 2008,
+  "furnished": true,
+  "amenities": [
+   "Storage room",
+   "Swimming pool",
+   "Garden",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-104.jpg"
+  ],
+  "agent": 4,
+  "description": "A 35 sqm studio with 1 bedroom and 1 bathroom in Zamalek, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(13).JPG",
+   "title": "Alex 2015 00 (13).JPG"
+  }
+ },
+ {
+  "id": 10,
+  "title": "Townhouse in Maadi",
+  "city": "Cairo",
+  "area": "Maadi",
+  "lat": 29.96768,
+  "lng": 31.26854,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 11730000,
+  "beds": 3,
+  "baths": 3,
+  "size": 235,
+  "year": 2014,
+  "furnished": false,
+  "amenities": [
+   "Swimming pool",
+   "Security",
+   "Storage room",
+   "Balcony",
+   "Smart home",
+   "Central A/C",
+   "Elevator",
+   "Garden"
+  ],
+  "images": [
+   "img/p-123.jpg"
+  ],
+  "agent": 5,
+  "description": "A 235 sqm townhouse with 3 bedrooms and 3 bathrooms in Maadi, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(72).JPG",
+   "title": "Alex 2015 00 (72).JPG"
+  }
+ },
+ {
+  "id": 11,
+  "title": "Townhouse in Maadi",
+  "city": "Cairo",
+  "area": "Maadi",
+  "lat": 29.97191,
+  "lng": 31.26782,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 14600000,
+  "beds": 3,
+  "baths": 2,
+  "size": 295,
+  "year": 2019,
+  "furnished": true,
+  "amenities": [
+   "Garden",
+   "Balcony",
+   "Smart home",
+   "Swimming pool",
+   "Central A/C",
+   "Gym",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-080.jpg"
+  ],
+  "agent": 6,
+  "description": "A 295 sqm townhouse with 3 bedrooms and 2 bathrooms in Maadi, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "medea_material",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%81%D9%8A%D9%84%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9_2.jpg",
+   "title": "فيلات في القاهرة الجديدة 2.jpg"
+  }
+ },
+ {
+  "id": 12,
+  "title": "Townhouse in Maadi",
+  "city": "Cairo",
+  "area": "Maadi",
+  "lat": 29.95861,
+  "lng": 31.26016,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 54000,
+  "beds": 3,
+  "baths": 3,
+  "size": 255,
+  "year": 2010,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Balcony",
+   "Central A/C",
+   "Security"
+  ],
+  "images": [
+   "img/p-124.jpg"
+  ],
+  "agent": 1,
+  "description": "A 255 sqm townhouse with 3 bedrooms and 3 bathrooms in Maadi, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(73).JPG",
+   "title": "Alex 2015 00 (73).JPG"
+  }
+ },
+ {
+  "id": 13,
+  "title": "Studio in Heliopolis",
+  "city": "Cairo",
+  "area": "Heliopolis",
+  "lat": 30.08224,
+  "lng": 31.31084,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1880000,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2011,
+  "furnished": false,
+  "amenities": [
+   "Central A/C",
+   "Kids area",
+   "Security",
+   "Storage room",
+   "Swimming pool",
+   "Elevator",
+   "Garden",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-107.jpg"
+  ],
+  "agent": 2,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Heliopolis, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(22).JPG",
+   "title": "Alex 2015 00 (22).JPG"
+  }
+ },
+ {
+  "id": 14,
+  "title": "Studio in Heliopolis",
+  "city": "Cairo",
+  "area": "Heliopolis",
+  "lat": 30.09912,
+  "lng": 31.31196,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2160000,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2019,
+  "furnished": false,
+  "amenities": [
+   "Smart home",
+   "Swimming pool",
+   "Garden",
+   "Maid's room",
+   "Gym"
+  ],
+  "images": [
+   "img/p-109.jpg"
+  ],
+  "agent": 3,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Heliopolis, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(4).JPG",
+   "title": "Alex 2015 00 (4).JPG"
+  }
+ },
+ {
+  "id": 15,
+  "title": "Studio in Heliopolis",
+  "city": "Cairo",
+  "area": "Heliopolis",
+  "lat": 30.09772,
+  "lng": 31.3141,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2380000,
+  "beds": 1,
+  "baths": 1,
+  "size": 55,
+  "year": 2012,
+  "furnished": false,
+  "amenities": [
+   "Central A/C",
+   "Security",
+   "Smart home",
+   "Parking"
+  ],
+  "images": [
+   "img/p-110.jpg"
+  ],
+  "agent": 4,
+  "description": "A 55 sqm studio with 1 bedroom and 1 bathroom in Heliopolis, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(60).JPG",
+   "title": "Alex 2015 00 (60).JPG"
+  }
+ },
+ {
+  "id": 16,
+  "title": "Townhouse in Nasr City",
+  "city": "Cairo",
+  "area": "Nasr City",
+  "lat": 30.06556,
+  "lng": 31.31962,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 8660000,
+  "beds": 3,
+  "baths": 3,
+  "size": 265,
+  "year": 2018,
+  "furnished": false,
+  "amenities": [
+   "Parking",
+   "Elevator",
+   "Maid's room",
+   "Central A/C",
+   "Storage room",
+   "Gym"
+  ],
+  "images": [
+   "img/p-148.jpg"
+  ],
+  "agent": 5,
+  "description": "A 265 sqm townhouse with 3 bedrooms and 3 bathrooms in Nasr City, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "R Prazeres",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5038.jpg",
+   "title": "Alexandria historic buildings DSCF5038.jpg"
+  }
+ },
+ {
+  "id": 17,
+  "title": "Townhouse in Nasr City",
+  "city": "Cairo",
+  "area": "Nasr City",
+  "lat": 30.06021,
+  "lng": 31.32838,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 7390000,
+  "beds": 3,
+  "baths": 3,
+  "size": 260,
+  "year": 2014,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Gym",
+   "Elevator",
+   "Kids area",
+   "Central A/C",
+   "Storage room",
+   "Parking"
+  ],
+  "images": [
+   "img/p-149.jpg"
+  ],
+  "agent": 6,
+  "description": "A 260 sqm townhouse with 3 bedrooms and 3 bathrooms in Nasr City, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "R Prazeres",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5540.jpg",
+   "title": "Alexandria historic buildings DSCF5540.jpg"
+  }
+ },
+ {
+  "id": 18,
+  "title": "Townhouse in Nasr City",
+  "city": "Cairo",
+  "area": "Nasr City",
+  "lat": 30.04798,
+  "lng": 31.32846,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 9680000,
+  "beds": 3,
+  "baths": 3,
+  "size": 300,
+  "year": 2024,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Central A/C",
+   "Security",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-163.jpg"
+  ],
+  "agent": 1,
+  "description": "A 300 sqm townhouse with 3 bedrooms and 3 bathrooms in Nasr City, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bashayer_Al-Khair,_Alexandria_1.jpg",
+   "title": "Bashayer Al-Khair, Alexandria 1.jpg"
+  }
+ },
+ {
+  "id": 19,
+  "title": "Studio in Mohandessin",
+  "city": "Cairo",
+  "area": "Mohandessin",
+  "lat": 30.05639,
+  "lng": 31.18984,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1790000,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2015,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Swimming pool",
+   "Maid's room",
+   "Garden"
+  ],
+  "images": [
+   "img/p-111.jpg"
+  ],
+  "agent": 2,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in Mohandessin, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(61).JPG",
+   "title": "Alex 2015 00 (61).JPG"
+  }
+ },
+ {
+  "id": 20,
+  "title": "Studio in Mohandessin",
+  "city": "Cairo",
+  "area": "Mohandessin",
+  "lat": 30.05195,
+  "lng": 31.195,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 9300,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2013,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Security",
+   "Maid's room",
+   "Smart home",
+   "Central A/C",
+   "Swimming pool"
+  ],
+  "images": [
+   "img/p-112.jpg"
+  ],
+  "agent": 3,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in Mohandessin, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(62).JPG",
+   "title": "Alex 2015 00 (62).JPG"
+  }
+ },
+ {
+  "id": 21,
+  "title": "Studio in Mohandessin",
+  "city": "Cairo",
+  "area": "Mohandessin",
+  "lat": 30.04514,
+  "lng": 31.20533,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 9500,
+  "beds": 1,
+  "baths": 1,
+  "size": 35,
+  "year": 2011,
+  "furnished": false,
+  "amenities": [
+   "Parking",
+   "Swimming pool",
+   "Maid's room",
+   "Gym",
+   "Garden",
+   "Central A/C",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-115.jpg"
+  ],
+  "agent": 4,
+  "description": "A 35 sqm studio with 1 bedroom and 1 bathroom in Mohandessin, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(65).JPG",
+   "title": "Alex 2015 00 (65).JPG"
+  }
+ },
+ {
+  "id": 22,
+  "title": "Townhouse in Downtown Cairo",
+  "city": "Cairo",
+  "area": "Downtown Cairo",
+  "lat": 30.04999,
+  "lng": 31.23693,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 43900,
+  "beds": 3,
+  "baths": 3,
+  "size": 205,
+  "year": 2014,
+  "furnished": false,
+  "amenities": [
+   "Garden",
+   "Parking",
+   "Kids area",
+   "Smart home"
+  ],
+  "images": [
+   "img/p-194.jpg"
+  ],
+  "agent": 5,
+  "description": "A 205 sqm townhouse with 3 bedrooms and 3 bathrooms in Downtown Cairo, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Amr F.Nagy",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:EWUG_visit_to_Alexandria,_April_2025_-_18.jpg",
+   "title": "EWUG visit to Alexandria, April 2025 - 18.jpg"
+  }
+ },
+ {
+  "id": 23,
+  "title": "Townhouse in Downtown Cairo",
+  "city": "Cairo",
+  "area": "Downtown Cairo",
+  "lat": 30.05615,
+  "lng": 31.24727,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 56800,
+  "beds": 3,
+  "baths": 3,
+  "size": 250,
+  "year": 2012,
+  "furnished": true,
+  "amenities": [
+   "Balcony",
+   "Swimming pool",
+   "Storage room",
+   "Security",
+   "Gym"
+  ],
+  "images": [
+   "img/p-197.jpg"
+  ],
+  "agent": 6,
+  "description": "A 250 sqm townhouse with 3 bedrooms and 3 bathrooms in Downtown Cairo, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Amr F.Nagy",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:EWUG_visit_to_Alexandria,_April_2025_-_23.jpg",
+   "title": "EWUG visit to Alexandria, April 2025 - 23.jpg"
+  }
+ },
+ {
+  "id": 24,
+  "title": "Townhouse in Downtown Cairo",
+  "city": "Cairo",
+  "area": "Downtown Cairo",
+  "lat": 30.0431,
+  "lng": 31.23002,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 6690000,
+  "beds": 4,
+  "baths": 3,
+  "size": 220,
+  "year": 2018,
+  "furnished": false,
+  "amenities": [
+   "Central A/C",
+   "Security",
+   "Kids area",
+   "Garden"
+  ],
+  "images": [
+   "img/p-200.jpg"
+  ],
+  "agent": 1,
+  "description": "A 220 sqm townhouse with 4 bedrooms and 3 bathrooms in Downtown Cairo, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Amr F.Nagy",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:EWUG_visit_to_Alexandria,_April_2025_-_27.jpg",
+   "title": "EWUG visit to Alexandria, April 2025 - 27.jpg"
+  }
+ },
+ {
+  "id": 25,
+  "title": "Studio in Madinaty",
+  "city": "Cairo",
+  "area": "Madinaty",
+  "lat": 30.11323,
+  "lng": 31.63188,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1570000,
+  "beds": 1,
+  "baths": 1,
+  "size": 40,
+  "year": 2010,
+  "furnished": true,
+  "amenities": [
+   "Elevator",
+   "Central A/C",
+   "Garden",
+   "Maid's room",
+   "Balcony",
+   "Storage room",
+   "Smart home"
+  ],
+  "images": [
+   "img/p-119.jpg"
+  ],
+  "agent": 2,
+  "description": "A 40 sqm studio with 1 bedroom and 1 bathroom in Madinaty, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(69).JPG",
+   "title": "Alex 2015 00 (69).JPG"
+  }
+ },
+ {
+  "id": 26,
+  "title": "Studio in Madinaty",
+  "city": "Cairo",
+  "area": "Madinaty",
+  "lat": 30.09565,
+  "lng": 31.64975,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1580000,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2024,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Swimming pool",
+   "Central A/C",
+   "Security",
+   "Garden",
+   "Kids area",
+   "Smart home",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-130.jpg"
+  ],
+  "agent": 3,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Madinaty, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(85).JPG",
+   "title": "Alex 2015 00 (85).JPG"
+  }
+ },
+ {
+  "id": 27,
+  "title": "Studio in Madinaty",
+  "city": "Cairo",
+  "area": "Madinaty",
+  "lat": 30.108,
+  "lng": 31.64477,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2120000,
+  "beds": 1,
+  "baths": 1,
+  "size": 55,
+  "year": 2025,
+  "furnished": false,
+  "amenities": [
+   "Kids area",
+   "Swimming pool",
+   "Elevator",
+   "Gym",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-131.jpg"
+  ],
+  "agent": 4,
+  "description": "A 55 sqm studio with 1 bedroom and 1 bathroom in Madinaty, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(86).JPG",
+   "title": "Alex 2015 00 (86).JPG"
+  }
+ },
+ {
+  "id": 28,
+  "title": "Townhouse in El Shorouk",
+  "city": "Cairo",
+  "area": "El Shorouk",
+  "lat": 30.1257,
+  "lng": 31.60765,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 5200000,
+  "beds": 4,
+  "baths": 3,
+  "size": 180,
+  "year": 2020,
+  "furnished": true,
+  "amenities": [
+   "Garden",
+   "Elevator",
+   "Storage room",
+   "Balcony",
+   "Maid's room",
+   "Kids area",
+   "Swimming pool"
+  ],
+  "images": [
+   "img/p-222.jpg"
+  ],
+  "agent": 5,
+  "description": "A 180 sqm townhouse with 4 bedrooms and 3 bathrooms in El Shorouk, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Institute_of_Graduate_Studies_and_Research,_Alexandria_University.jpg",
+   "title": "Institute of Graduate Studies and Research, Alexandria University.jpg"
+  }
+ },
+ {
+  "id": 29,
+  "title": "Townhouse in El Shorouk",
+  "city": "Cairo",
+  "area": "El Shorouk",
+  "lat": 30.12176,
+  "lng": 31.61994,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 6270000,
+  "beds": 3,
+  "baths": 3,
+  "size": 225,
+  "year": 2011,
+  "furnished": false,
+  "amenities": [
+   "Smart home",
+   "Storage room",
+   "Security",
+   "Parking",
+   "Central A/C",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-223.jpg"
+  ],
+  "agent": 6,
+  "description": "A 225 sqm townhouse with 3 bedrooms and 3 bathrooms in El Shorouk, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Jam%CA%BB%C4%AByat_d%C4%81r_al-%E1%B8%A5a%E1%B8%8D%C4%81nah_bi-al-Iskandar%C4%AByah_in_Al_Sayed_Mohamed_Karim_Street_01.jpg",
+   "title": "Jamʻīyat dār al-ḥaḍānah bi-al-Iskandarīyah in Al Sayed Mohamed Karim Street 01.jpg"
+  }
+ },
+ {
+  "id": 30,
+  "title": "Townhouse in El Shorouk",
+  "city": "Cairo",
+  "area": "El Shorouk",
+  "lat": 30.11514,
+  "lng": 31.61929,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 5560000,
+  "beds": 5,
+  "baths": 5,
+  "size": 225,
+  "year": 2014,
+  "furnished": true,
+  "amenities": [
+   "Parking",
+   "Garden",
+   "Central A/C",
+   "Elevator",
+   "Smart home",
+   "Security",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-227.jpg"
+  ],
+  "agent": 1,
+  "description": "A 225 sqm townhouse with 5 bedrooms and 5 bathrooms in El Shorouk, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Medical_Research_Institute_(Alexandria).jpg",
+   "title": "Medical Research Institute (Alexandria).jpg"
+  }
+ },
+ {
+  "id": 31,
+  "title": "Studio in New Administrative Capital",
+  "city": "Cairo",
+  "area": "New Administrative Capital",
+  "lat": 30.01663,
+  "lng": 31.76545,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 10700,
+  "beds": 1,
+  "baths": 1,
+  "size": 60,
+  "year": 2021,
+  "furnished": false,
+  "amenities": [
+   "Gym",
+   "Parking",
+   "Security",
+   "Kids area",
+   "Central A/C",
+   "Swimming pool",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-135.jpg"
+  ],
+  "agent": 2,
+  "description": "A 60 sqm studio with 1 bedroom and 1 bathroom in New Administrative Capital, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(90).JPG",
+   "title": "Alex 2015 00 (90).JPG"
+  }
+ },
+ {
+  "id": 32,
+  "title": "Studio in New Administrative Capital",
+  "city": "Cairo",
+  "area": "New Administrative Capital",
+  "lat": 30.02104,
+  "lng": 31.75666,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 6500,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2021,
+  "furnished": false,
+  "amenities": [
+   "Garden",
+   "Swimming pool",
+   "Elevator",
+   "Gym",
+   "Maid's room",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-151.jpg"
+  ],
+  "agent": 3,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in New Administrative Capital, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "R Prazeres",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg",
+   "title": "Alexandria historic buildings DSCF5544.jpg"
+  }
+ },
+ {
+  "id": 33,
+  "title": "Studio in New Administrative Capital",
+  "city": "Cairo",
+  "area": "New Administrative Capital",
+  "lat": 30.02882,
+  "lng": 31.77058,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1090000,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2025,
+  "furnished": true,
+  "amenities": [
+   "Swimming pool",
+   "Balcony",
+   "Storage room",
+   "Gym",
+   "Parking",
+   "Maid's room",
+   "Smart home",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-162.jpg"
+  ],
+  "agent": 4,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in New Administrative Capital, Cairo. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bashayer_Al-Khair,_Alexandria.jpg",
+   "title": "Bashayer Al-Khair, Alexandria.jpg"
+  }
+ },
+ {
+  "id": 34,
+  "title": "Townhouse in Sheikh Zayed",
+  "city": "Giza",
+  "area": "Sheikh Zayed",
+  "lat": 30.00825,
+  "lng": 30.99334,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 66000,
+  "beds": 4,
+  "baths": 4,
+  "size": 295,
+  "year": 2016,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Central A/C",
+   "Gym",
+   "Swimming pool",
+   "Garden"
+  ],
+  "images": [
+   "img/p-234.jpg"
+  ],
+  "agent": 5,
+  "description": "A 295 sqm townhouse with 4 bedrooms and 4 bathrooms in Sheikh Zayed, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Saad_Zaghloul_Street_in_Alexandria_in_2024_07.jpg",
+   "title": "Saad Zaghloul Street in Alexandria in 2024 07.jpg"
+  }
+ },
+ {
+  "id": 35,
+  "title": "Townhouse in Sheikh Zayed",
+  "city": "Giza",
+  "area": "Sheikh Zayed",
+  "lat": 30.01425,
+  "lng": 30.98146,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 52900,
+  "beds": 5,
+  "baths": 5,
+  "size": 255,
+  "year": 2013,
+  "furnished": false,
+  "amenities": [
+   "Maid's room",
+   "Balcony",
+   "Central A/C",
+   "Swimming pool",
+   "Smart home",
+   "Kids area",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-244.jpg"
+  ],
+  "agent": 6,
+  "description": "A 255 sqm townhouse with 5 bedrooms and 5 bathrooms in Sheikh Zayed, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Victoria_College,_Alexandria.jpg",
+   "title": "Victoria College, Alexandria.jpg"
+  }
+ },
+ {
+  "id": 36,
+  "title": "Townhouse in Sheikh Zayed",
+  "city": "Giza",
+  "area": "Sheikh Zayed",
+  "lat": 30.02432,
+  "lng": 30.97862,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 51200,
+  "beds": 4,
+  "baths": 4,
+  "size": 215,
+  "year": 2024,
+  "furnished": false,
+  "amenities": [
+   "Balcony",
+   "Gym",
+   "Garden",
+   "Swimming pool",
+   "Parking",
+   "Storage room",
+   "Security",
+   "Smart home"
+  ],
+  "images": [
+   "img/p-174.jpg"
+  ],
+  "agent": 1,
+  "description": "A 215 sqm townhouse with 4 bedrooms and 4 bathrooms in Sheikh Zayed, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_in_Al_Bahareya_Street.jpg",
+   "title": "Buildings in Al Bahareya Street.jpg"
+  }
+ },
+ {
+  "id": 37,
+  "title": "Studio in 6th of October",
+  "city": "Giza",
+  "area": "6th of October",
+  "lat": 29.93974,
+  "lng": 30.91856,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1130000,
+  "beds": 1,
+  "baths": 1,
+  "size": 40,
+  "year": 2010,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Parking",
+   "Gym",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-173.jpg"
+  ],
+  "agent": 2,
+  "description": "A 40 sqm studio with 1 bedroom and 1 bathroom in 6th of October, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Islam90",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Building-782502948.jpg",
+   "title": "Building-782502948.jpg"
+  }
+ },
+ {
+  "id": 38,
+  "title": "Studio in 6th of October",
+  "city": "Giza",
+  "area": "6th of October",
+  "lat": 29.92974,
+  "lng": 30.90775,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1960000,
+  "beds": 1,
+  "baths": 1,
+  "size": 55,
+  "year": 2012,
+  "furnished": true,
+  "amenities": [
+   "Storage room",
+   "Kids area",
+   "Central A/C",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-178.jpg"
+  ],
+  "agent": 3,
+  "description": "A 55 sqm studio with 1 bedroom and 1 bathroom in 6th of October, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_02.jpg",
+   "title": "Buildings on the Corniche 02.jpg"
+  }
+ },
+ {
+  "id": 39,
+  "title": "Studio in 6th of October",
+  "city": "Giza",
+  "area": "6th of October",
+  "lat": 29.92581,
+  "lng": 30.91217,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 2140000,
+  "beds": 1,
+  "baths": 1,
+  "size": 60,
+  "year": 2008,
+  "furnished": true,
+  "amenities": [
+   "Elevator",
+   "Garden",
+   "Maid's room",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-179.jpg"
+  ],
+  "agent": 4,
+  "description": "A 60 sqm studio with 1 bedroom and 1 bathroom in 6th of October, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_03.jpg",
+   "title": "Buildings on the Corniche 03.jpg"
+  }
+ },
+ {
+  "id": 40,
+  "title": "Townhouse in Dokki",
+  "city": "Giza",
+  "area": "Dokki",
+  "lat": 30.02672,
+  "lng": 31.21176,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 56500,
+  "beds": 4,
+  "baths": 4,
+  "size": 250,
+  "year": 2021,
+  "furnished": true,
+  "amenities": [
+   "Gym",
+   "Kids area",
+   "Garden",
+   "Parking"
+  ],
+  "images": [
+   "img/p-267.jpg"
+  ],
+  "agent": 5,
+  "description": "A 250 sqm townhouse with 4 bedrooms and 4 bathrooms in Dokki, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "دنيا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AC%D9%85%D8%B9_%D9%85%D8%AD%D8%A7%D9%83%D9%85_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D9%83%D8%B1%D9%8A%D9%85_%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.jpg",
+   "title": "مجمع محاكم السيد كريم بالإسكندرية.jpg"
+  }
+ },
+ {
+  "id": 41,
+  "title": "Townhouse in Dokki",
+  "city": "Giza",
+  "area": "Dokki",
+  "lat": 30.0381,
+  "lng": 31.20461,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 52600,
+  "beds": 4,
+  "baths": 3,
+  "size": 245,
+  "year": 2014,
+  "furnished": true,
+  "amenities": [
+   "Parking",
+   "Garden",
+   "Maid's room",
+   "Elevator",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-269.jpg"
+  ],
+  "agent": 6,
+  "description": "A 245 sqm townhouse with 4 bedrooms and 3 bathrooms in Dokki, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cairo,_Nile_River,_Residential_buildings,_Egypt.jpg",
+   "title": "Cairo, Nile River, Residential buildings, Egypt.jpg"
+  }
+ },
+ {
+  "id": 42,
+  "title": "Townhouse in Dokki",
+  "city": "Giza",
+  "area": "Dokki",
+  "lat": 30.03131,
+  "lng": 31.22318,
+  "purpose": "rent",
+  "type": "townhouse",
+  "price": 74500,
+  "beds": 4,
+  "baths": 3,
+  "size": 300,
+  "year": 2012,
+  "furnished": false,
+  "amenities": [
+   "Smart home",
+   "Security",
+   "Gym",
+   "Parking"
+  ],
+  "images": [
+   "img/p-270.jpg"
+  ],
+  "agent": 1,
+  "description": "A 300 sqm townhouse with 4 bedrooms and 3 bathrooms in Dokki, Giza. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cairo,_Nile_River,_Residential_buildings_at_sunset,_Egypt.jpg",
+   "title": "Cairo, Nile River, Residential buildings at sunset, Egypt.jpg"
+  }
+ },
+ {
+  "id": 43,
+  "title": "Studio in Smouha",
+  "city": "Alexandria",
+  "area": "Smouha",
+  "lat": 31.21288,
+  "lng": 29.94961,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1290000,
+  "beds": 1,
+  "baths": 1,
+  "size": 40,
+  "year": 2019,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Kids area",
+   "Maid's room",
+   "Central A/C",
+   "Parking"
+  ],
+  "images": [
+   "img/p-180.jpg"
+  ],
+  "agent": 2,
+  "description": "A 40 sqm studio with 1 bedroom and 1 bathroom in Smouha, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_04.jpg",
+   "title": "Buildings on the Corniche 04.jpg"
+  }
+ },
+ {
+  "id": 44,
+  "title": "Studio in Smouha",
+  "city": "Alexandria",
+  "area": "Smouha",
+  "lat": 31.2101,
+  "lng": 29.9452,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 980000,
+  "beds": 1,
+  "baths": 1,
+  "size": 35,
+  "year": 2022,
+  "furnished": true,
+  "amenities": [
+   "Swimming pool",
+   "Garden",
+   "Gym",
+   "Elevator",
+   "Parking",
+   "Storage room",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-181.jpg"
+  ],
+  "agent": 3,
+  "description": "A 35 sqm studio with 1 bedroom and 1 bathroom in Smouha, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_05.jpg",
+   "title": "Buildings on the Corniche 05.jpg"
+  }
+ },
+ {
+  "id": 45,
+  "title": "Studio in Smouha",
+  "city": "Alexandria",
+  "area": "Smouha",
+  "lat": 31.22697,
+  "lng": 29.94034,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1710000,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2016,
+  "furnished": false,
+  "amenities": [
+   "Parking",
+   "Garden",
+   "Balcony",
+   "Elevator"
+  ],
+  "images": [
+   "img/p-182.jpg"
+  ],
+  "agent": 4,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Smouha, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_07.jpg",
+   "title": "Buildings on the Corniche 07.jpg"
+  }
+ },
+ {
+  "id": 46,
+  "title": "Townhouse in Stanley",
+  "city": "Alexandria",
+  "area": "Stanley",
+  "lat": 31.23817,
+  "lng": 29.94918,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 9160000,
+  "beds": 4,
+  "baths": 4,
+  "size": 185,
+  "year": 2020,
+  "furnished": false,
+  "amenities": [
+   "Parking",
+   "Balcony",
+   "Elevator",
+   "Central A/C"
+  ],
+  "images": [
+   "img/p-273.jpg"
+  ],
+  "agent": 5,
+  "description": "A 185 sqm townhouse with 4 bedrooms and 4 bathrooms in Stanley, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Miłośnik Podróży",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cairo_Street_Life_Residential_Buildings_Egypt_2010.jpg",
+   "title": "Cairo Street Life Residential Buildings Egypt 2010.jpg"
+  }
+ },
+ {
+  "id": 47,
+  "title": "Townhouse in Stanley",
+  "city": "Alexandria",
+  "area": "Stanley",
+  "lat": 31.23907,
+  "lng": 29.94394,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 16390000,
+  "beds": 4,
+  "baths": 3,
+  "size": 310,
+  "year": 2010,
+  "furnished": false,
+  "amenities": [
+   "Swimming pool",
+   "Central A/C",
+   "Storage room",
+   "Elevator",
+   "Balcony",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-296.jpg"
+  ],
+  "agent": 6,
+  "description": "A 310 sqm townhouse with 4 bedrooms and 3 bathrooms in Stanley, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "KaiAbuSir",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Villas_near_Cairo_-_panoramio.jpg",
+   "title": "Villas near Cairo - panoramio.jpg"
+  }
+ },
+ {
+  "id": 48,
+  "title": "Townhouse in Stanley",
+  "city": "Alexandria",
+  "area": "Stanley",
+  "lat": 31.23589,
+  "lng": 29.95418,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 14230000,
+  "beds": 4,
+  "baths": 3,
+  "size": 265,
+  "year": 2025,
+  "furnished": false,
+  "amenities": [
+   "Central A/C",
+   "Storage room",
+   "Security",
+   "Balcony",
+   "Smart home",
+   "Maid's room",
+   "Gym"
+  ],
+  "images": [
+   "img/p-253.jpg"
+  ],
+  "agent": 1,
+  "description": "A 265 sqm townhouse with 4 bedrooms and 3 bathrooms in Stanley, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Hossam el-Hamalawy",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:El-Manyal_District,_Cairo_%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%84%D8%8C_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9_-_353959723.jpg",
+   "title": "El-Manyal District, Cairo المنيل، القاهرة - 353959723.jpg"
+  }
+ },
+ {
+  "id": 49,
+  "title": "Studio in Gleem",
+  "city": "Alexandria",
+  "area": "Gleem",
+  "lat": 31.22268,
+  "lng": 29.97522,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1270000,
+  "beds": 1,
+  "baths": 1,
+  "size": 35,
+  "year": 2026,
+  "furnished": true,
+  "amenities": [
+   "Central A/C",
+   "Balcony",
+   "Security",
+   "Kids area",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-185.jpg"
+  ],
+  "agent": 2,
+  "description": "A 35 sqm studio with 1 bedroom and 1 bathroom in Gleem, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_on_the_Corniche_12.jpg",
+   "title": "Buildings on the Corniche 12.jpg"
+  }
+ },
+ {
+  "id": 50,
+  "title": "Studio in Gleem",
+  "city": "Alexandria",
+  "area": "Gleem",
+  "lat": 31.22021,
+  "lng": 29.96841,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 9200,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2026,
+  "furnished": true,
+  "amenities": [
+   "Balcony",
+   "Central A/C",
+   "Swimming pool",
+   "Parking",
+   "Garden",
+   "Elevator",
+   "Maid's room"
+  ],
+  "images": [
+   "img/p-196.jpg"
+  ],
+  "agent": 3,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in Gleem, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Brooklyn Museum",
+   "license": "No restrictions",
+   "url": "https://commons.wikimedia.org/wiki/File:Egypt,_European_and_American_quarter,_Alexandria.jpg",
+   "title": "Egypt, European and American quarter, Alexandria.jpg"
+  }
+ },
+ {
+  "id": 51,
+  "title": "Studio in Gleem",
+  "city": "Alexandria",
+  "area": "Gleem",
+  "lat": 31.23339,
+  "lng": 29.96964,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 11100,
+  "beds": 1,
+  "baths": 1,
+  "size": 55,
+  "year": 2014,
+  "furnished": false,
+  "amenities": [
+   "Swimming pool",
+   "Security",
+   "Parking",
+   "Balcony",
+   "Garden",
+   "Smart home"
+  ],
+  "images": [
+   "img/p-233.jpg"
+  ],
+  "agent": 4,
+  "description": "A 55 sqm studio with 1 bedroom and 1 bathroom in Gleem, Alexandria. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Saad_Zaghloul_Street_in_Alexandria_in_2024_04.jpg",
+   "title": "Saad Zaghloul Street in Alexandria in 2024 04.jpg"
+  }
+ },
+ {
+  "id": 52,
+  "title": "Townhouse in Sidi Abdel Rahman",
+  "city": "North Coast",
+  "area": "Sidi Abdel Rahman",
+  "lat": 30.95394,
+  "lng": 28.69171,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 20230000,
+  "beds": 4,
+  "baths": 4,
+  "size": 310,
+  "year": 2025,
+  "furnished": true,
+  "amenities": [
+   "Maid's room",
+   "Central A/C",
+   "Elevator",
+   "Gym",
+   "Smart home",
+   "Storage room",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-290.jpg"
+  ],
+  "agent": 5,
+  "description": "A 310 sqm townhouse with 4 bedrooms and 4 bathrooms in Sidi Abdel Rahman, North Coast. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Marsupium",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Villa_Debussy_in_Maadi,_Cairo_01.jpg",
+   "title": "Villa Debussy in Maadi, Cairo 01.jpg"
+  }
+ },
+ {
+  "id": 53,
+  "title": "Townhouse in Sidi Abdel Rahman",
+  "city": "North Coast",
+  "area": "Sidi Abdel Rahman",
+  "lat": 30.95547,
+  "lng": 28.69289,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 11620000,
+  "beds": 4,
+  "baths": 4,
+  "size": 205,
+  "year": 2008,
+  "furnished": false,
+  "amenities": [
+   "Swimming pool",
+   "Gym",
+   "Kids area",
+   "Parking",
+   "Storage room",
+   "Central A/C",
+   "Elevator",
+   "Balcony"
+  ],
+  "images": [
+   "img/p-175.jpg"
+  ],
+  "agent": 6,
+  "description": "A 205 sqm townhouse with 4 bedrooms and 4 bathrooms in Sidi Abdel Rahman, North Coast. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Шухрат Саъдиев",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buildings_near_the_waterfront.jpg",
+   "title": "Buildings near the waterfront.jpg"
+  }
+ },
+ {
+  "id": 54,
+  "title": "Townhouse in Sidi Abdel Rahman",
+  "city": "North Coast",
+  "area": "Sidi Abdel Rahman",
+  "lat": 30.94014,
+  "lng": 28.70293,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 13990000,
+  "beds": 4,
+  "baths": 3,
+  "size": 205,
+  "year": 2019,
+  "furnished": false,
+  "amenities": [
+   "Parking",
+   "Storage room",
+   "Maid's room",
+   "Security",
+   "Gym"
+  ],
+  "images": [
+   "img/p-190.jpg"
+  ],
+  "agent": 1,
+  "description": "A 205 sqm townhouse with 4 bedrooms and 3 bathrooms in Sidi Abdel Rahman, North Coast. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Corniche_of_Alexandria.jpg",
+   "title": "Corniche of Alexandria.jpg"
+  }
+ },
+ {
+  "id": 55,
+  "title": "Studio in Hurghada",
+  "city": "Red Sea",
+  "area": "Hurghada",
+  "lat": 27.26813,
+  "lng": 33.80891,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 6100,
+  "beds": 1,
+  "baths": 1,
+  "size": 45,
+  "year": 2013,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Parking",
+   "Central A/C",
+   "Swimming pool",
+   "Kids area",
+   "Garden"
+  ],
+  "images": [
+   "img/p-240.jpg"
+  ],
+  "agent": 2,
+  "description": "A 45 sqm studio with 1 bedroom and 1 bathroom in Hurghada, Red Sea. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Abdelrhman 1990",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Smouha.jpg",
+   "title": "Smouha.jpg"
+  }
+ },
+ {
+  "id": 56,
+  "title": "Studio in Hurghada",
+  "city": "Red Sea",
+  "area": "Hurghada",
+  "lat": 27.24689,
+  "lng": 33.8131,
+  "purpose": "sale",
+  "type": "studio",
+  "price": 1640000,
+  "beds": 1,
+  "baths": 1,
+  "size": 55,
+  "year": 2009,
+  "furnished": false,
+  "amenities": [
+   "Security",
+   "Gym",
+   "Swimming pool",
+   "Elevator",
+   "Storage room",
+   "Maid's room",
+   "Smart home",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-087.jpg"
+  ],
+  "agent": 3,
+  "description": "A 55 sqm studio with 1 bedroom and 1 bathroom in Hurghada, Red Sea. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(1).JPG",
+   "title": "Alex 2015 00 (1).JPG"
+  }
+ },
+ {
+  "id": 57,
+  "title": "Studio in Hurghada",
+  "city": "Red Sea",
+  "area": "Hurghada",
+  "lat": 27.24598,
+  "lng": 33.82327,
+  "purpose": "rent",
+  "type": "studio",
+  "price": 7800,
+  "beds": 1,
+  "baths": 1,
+  "size": 50,
+  "year": 2022,
+  "furnished": true,
+  "amenities": [
+   "Gym",
+   "Kids area",
+   "Swimming pool",
+   "Central A/C",
+   "Maid's room",
+   "Elevator",
+   "Parking"
+  ],
+  "images": [
+   "img/p-089.jpg"
+  ],
+  "agent": 4,
+  "description": "A 50 sqm studio with 1 bedroom and 1 bathroom in Hurghada, Red Sea. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "لا روسا",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_2015_00_(102).JPG",
+   "title": "Alex 2015 00 (102).JPG"
+  }
+ },
+ {
+  "id": 58,
+  "title": "Townhouse in Sharm El Sheikh",
+  "city": "South Sinai",
+  "area": "Sharm El Sheikh",
+  "lat": 27.91907,
+  "lng": 34.31997,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 11900000,
+  "beds": 4,
+  "baths": 3,
+  "size": 300,
+  "year": 2018,
+  "furnished": false,
+  "amenities": [
+   "Elevator",
+   "Central A/C",
+   "Maid's room",
+   "Smart home",
+   "Parking",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-150.jpg"
+  ],
+  "agent": 5,
+  "description": "A 300 sqm townhouse with 4 bedrooms and 3 bathrooms in Sharm El Sheikh, South Sinai. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "R Prazeres",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5542.jpg",
+   "title": "Alexandria historic buildings DSCF5542.jpg"
+  }
+ },
+ {
+  "id": 59,
+  "title": "Townhouse in Sharm El Sheikh",
+  "city": "South Sinai",
+  "area": "Sharm El Sheikh",
+  "lat": 27.90761,
+  "lng": 34.33952,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 6980000,
+  "beds": 5,
+  "baths": 5,
+  "size": 185,
+  "year": 2016,
+  "furnished": false,
+  "amenities": [
+   "Garden",
+   "Security",
+   "Balcony",
+   "Elevator",
+   "Swimming pool",
+   "Storage room",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-268.jpg"
+  ],
+  "agent": 6,
+  "description": "A 185 sqm townhouse with 5 bedrooms and 5 bathrooms in Sharm El Sheikh, South Sinai. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "أحمد الصاوى",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D9%8A%D8%A9_%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89.jpg",
+   "title": "مدينة الإبراهيمية من الأعلى.jpg"
+  }
+ },
+ {
+  "id": 60,
+  "title": "Townhouse in Sharm El Sheikh",
+  "city": "South Sinai",
+  "area": "Sharm El Sheikh",
+  "lat": 27.91908,
+  "lng": 34.32468,
+  "purpose": "sale",
+  "type": "townhouse",
+  "price": 7110000,
+  "beds": 5,
+  "baths": 5,
+  "size": 220,
+  "year": 2018,
+  "furnished": false,
+  "amenities": [
+   "Balcony",
+   "Security",
+   "Gym",
+   "Kids area"
+  ],
+  "images": [
+   "img/p-272.jpg"
+  ],
+  "agent": 1,
+  "description": "A 220 sqm townhouse with 5 bedrooms and 5 bathrooms in Sharm El Sheikh, South Sinai. Sample listing for demonstration, not a real property.",
+  "photo": {
+   "artist": "Radosław Botev",
+   "license": "CC BY 3.0 pl",
+   "url": "https://commons.wikimedia.org/wiki/File:Cairo_Nile_(4).jpg",
+   "title": "Cairo Nile (4).jpg"
+  }
+ }
+]
