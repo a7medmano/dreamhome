@@ -10,6 +10,15 @@ A property browsing front end for Egypt, built with Angular. Filters that combin
 
 https://dreamhome-ng.vercel.app/
 
+## Screenshots
+
+Live demo: https://dreamhome-ng.vercel.app/
+
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="dreamhome on desktop" width="68%" />
+  <img src="docs/screenshots/mobile.webp" alt="dreamhome on a phone" width="22%" />
+</p>
+
 ## Stack
 
 - Angular ^22.3.0 (standalone components, signals), TypeScript ~6.0.2, built with @angular/build
