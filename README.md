@@ -8,7 +8,7 @@ A property browsing front end for Egypt, built with Angular. Filters that combin
 
 ## Live URL
 
-https://dreamhome-ahmed.vercel.app/
+https://dreamhome-ng.vercel.app/
 
 ## Stack
 
