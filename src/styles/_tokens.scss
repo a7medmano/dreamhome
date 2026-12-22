@@ -1,0 +1,121 @@
+// Cascade order, declared once here because this file is the first thing the stylesheet
+// pulls in. Tailwind utilities are last, so a utility in a template beats a design-system
+// class without !important. (`@import` rules are hoisted, which is why this cannot live
+// next to them.)
+@layer theme, base, components, utilities;
+
+// DreamHome design tokens.
+// Sass variables are the source of truth: they emit the CSS custom properties the app already
+// uses (var(--acc) and friends) and the Tailwind theme below, so a colour changes in one place.
+
+// ---- palette ----
+$bg: #0b1240;
+$bg-2: #090e33;
+$card: #141c55;
+$card-2: #1b2a6b;
+$line: rgba(255, 255, 255, 0.12);
+$line-2: rgba(255, 255, 255, 0.22);
+$fg: #fff;
+$fg-2: #dfe6ff;
+$mut: #9aa6cf;
+$acc: #f5a623;
+$acc-2: #ffd27a;
+$acc-deep: #c77d0a;
+$ok: #86efac;
+
+// ---- radii ----
+$r-xs: 10px;
+$r-sm: 14px;
+$r: 18px;
+$r-lg: 24px;
+$r-xl: 32px;
+$pill: 999px;
+
+// ---- layout ----
+$maxw: 1200px;
+$gut: 20px;
+$sec: 56px;
+
+// ---- type ----
+$ff-d: 'Bricolage Grotesque', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$ff-b: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// ---- motion & depth ----
+$sh: 0 30px 80px rgba(0, 0, 0, 0.55);
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+:root {
+  --bg: #{$bg};
+  --bg-2: #{$bg-2};
+  --card: #{$card};
+  --card-2: #{$card-2};
+  --line: #{$line};
+  --line-2: #{$line-2};
+  --fg: #{$fg};
+  --fg-2: #{$fg-2};
+  --mut: #{$mut};
+  --acc: #{$acc};
+  --acc-2: #{$acc-2};
+  --acc-deep: #{$acc-deep};
+  --ok: #{$ok};
+
+  --r-xs: #{$r-xs};
+  --r-sm: #{$r-sm};
+  --r: #{$r};
+  --r-lg: #{$r-lg};
+  --r-xl: #{$r-xl};
+  --pill: #{$pill};
+
+  --maxw: #{$maxw};
+  --gut: #{$gut};
+  --sec: #{$sec};
+
+  --ff-d: #{$ff-d};
+  --ff-b: #{$ff-b};
+  --sh: #{$sh};
+  --ease: #{$ease};
+}
+
+// The same tokens as Tailwind theme entries, so utilities can name them:
+// bg-card, text-mut, border-line, text-acc-2, font-display ...
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-mut: var(--mut);
+  --color-acc: var(--acc);
+  --color-acc-2: var(--acc-2);
+  --color-acc-deep: var(--acc-deep);
+  --color-ok: var(--ok);
+
+  --font-display: var(--ff-d);
+  --font-body: var(--ff-b);
+}
+
+// Responsive token values. Unlayered like the defaults above, so they apply cleanly.
+@media (min-width: 720px) {
+  :root {
+    --gut: 24px;
+    --sec: 76px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --sec: 104px;
+  }
+}
+@media (min-width: 1900px) {
+  :root {
+    --maxw: 1480px;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --maxw: 1720px;
+  }
+}

@@ -1,0 +1,14 @@
+// Vendor CSS. Tailwind ships utilities only: no preflight, so the project's own reset and
+// element styles keep the design exactly as it was.
+@import 'leaflet/dist/leaflet.css';
+@import 'tailwindcss/theme.css' layer(theme);
+
+// The utilities are generated here rather than by importing tailwindcss/utilities.css:
+// `@import` rules are hoisted to the top of the stylesheet, which would register the
+// utilities layer before the base and component layers and let them override utilities.
+@layer utilities {
+  @tailwind utilities;
+}
+
+// Class names are read from the component templates.
+@source '../app';
