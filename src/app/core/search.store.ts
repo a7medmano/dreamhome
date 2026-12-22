@@ -3,7 +3,6 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { patchState, signalStore, withComputed, withMethods, withProps, withState } from '@ngrx/signals';
 import { Api, Listing } from './api';
-import { AlgoliaSearch } from './algolia';
 
 export type SortKey = 'new' | 'pa' | 'pd' | 'sd' | 'bd';
 export type View = 'grid' | 'split' | 'map';
@@ -88,17 +87,17 @@ export const SearchStore = signalStore(
   withState<SearchState>(initial),
   withProps(() => ({ data: toSignal(inject(Api).listings()) })),
   withProps((s) => {
-    const algolia = inject(AlgoliaSearch);
-    /** Ids Algolia returned for the current keyword, or null (not configured, empty keyword, or request failed). */
+    const api = inject(Api);
+    /** Ids the API matched for the current keyword, or null (empty keyword, or the request failed). */
     const hit = toSignal(
       toObservable(s.q).pipe(
         debounceTime(150),
         distinctUntilChanged(),
-        switchMap(q => (q.trim() ? algolia.ids(q) : of(null))),
+        switchMap(q => (q.trim() ? api.keywordIds(q) : of(null))),
       ),
       { initialValue: null as number[] | null },
     );
-    return { algoliaOn: algolia.enabled, algoliaIds: hit };
+    return { keywordIds: hit };
   }),
   withComputed(s => {
     const filters = computed<Filters>(() => ({
@@ -106,9 +105,9 @@ export const SearchStore = signalStore(
       beds: s.beds(), baths: s.baths(), size: s.size(), year: s.year(), furn: s.furn(), amenities: s.amenities(),
     }));
     const shown = computed(() => {
-      const f = filters(), ids = s.algoliaIds();
-      if (s.algoliaOn && f.q.trim() && ids) {
-        // Algolia handled the keyword; the other filters and the sort still run locally.
+      const f = filters(), ids = s.keywordIds();
+      if (f.q.trim() && ids) {
+        // The API matched the keyword; the other filters and the sort still run locally.
         const set = new Set(ids);
         return applyFilters((s.data() ?? []).filter(p => set.has(p.id)), { ...f, q: '' }, s.center(), s.sort());
       }

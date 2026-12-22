@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Api, Listing, photoSrcset } from './api';
 import { SearchStore, applyFilters, distanceKm, emptyFilters, PAGE_SIZE } from './search.store';
 
-const data: Listing[] = JSON.parse(readFileSync('public/data/listings.json', 'utf8'));
+const data: Listing[] = JSON.parse(readFileSync('api/Seed/listings.json', 'utf8'));
 const f = (o: Partial<typeof emptyFilters> = {}) => ({ ...emptyFilters, ...o });
 
 describe('sample data', () => {

@@ -44,7 +44,7 @@ const LABEL = 'mb-[10px] text-[10.5px] font-extrabold tracking-[.16em] text-mut 
         </div>
 
         <h2 class="h3 mt-[32px] mb-[12px]">Why the listings are not from a portal API</h2>
-        <p [class]="p">The brief suggested Listingrail. Its free tier issues a key per account and its published portal list covers the US, UK and Gulf portals rather than Egypt, so coverage could not be confirmed without signing up. Rather than ship invented “real” listings behind a key, the app loads a labelled sample dataset of 60 listings whose coordinates sit in real Cairo, Giza, Alexandria, North Coast, Red Sea and South Sinai areas. Swapping in a live feed means replacing one JSON endpoint in <code class="rounded-[6px] border border-line bg-[#16206a] px-[6px] py-[1px] font-mono text-[12.5px] text-acc-2">core/api.ts</code>; the rest of the app already works off that interface.</p>
+        <p [class]="p">The brief suggested Listingrail. Its free tier issues a key per account and its published portal list covers the US, UK and Gulf portals rather than Egypt, so coverage could not be confirmed without signing up. Rather than ship invented “real” listings behind a key, the app loads a labelled sample dataset of 60 listings whose coordinates sit in real Cairo, Giza, Alexandria, North Coast, Red Sea and South Sinai areas. The listings now come from a real ASP.NET Core API over PostgreSQL, read through one client in <code class="rounded-[6px] border border-line bg-[#16206a] px-[6px] py-[1px] font-mono text-[12.5px] text-acc-2">core/api.ts</code>.</p>
 
         <h2 class="h3 mt-[32px] mb-[12px]">Built with</h2>
         <ul class="chips mt-[4px]">

@@ -6,7 +6,6 @@ import { Store, money } from '../core/store';
 import { Card } from './card';
 
 const EMPTY_BOX = 'flex max-w-[560px] flex-col items-start gap-[12px] rounded-[var(--r-lg)] border border-dashed border-line px-[24px] py-[44px]';
-const EMPTY_ICON = 'grid h-[46px] w-[46px] place-items-center rounded-[50%] border border-line bg-[rgba(245,166,35,.1)] text-acc-2';
 
 @Component({
   selector: 'app-favs',
@@ -48,7 +47,7 @@ export class Favs {
   s = inject(Store);
   data = toSignal(inject(Api).listings());
   items = computed(() => (this.data() ?? []).filter(p => this.s.favs().includes(p.id)));
-  clear() { this.s.favs.set([]); this.s.say('Saved list cleared'); }
+  clear() { this.s.clearFavs(); this.s.say('Saved list cleared'); }
 }
 
 const CELL = 'border-b border-line p-[13px_14px] text-left align-top text-[13.5px]';

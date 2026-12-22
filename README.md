@@ -25,13 +25,14 @@ Live demo: https://dreamhome-ng.vercel.app/
 - NgRx Signal Store (`@ngrx/signals`) for search state: filters, sort, page, view, map centre, synced to the URL
 - Angular prerendering (SSG) with `@angular/ssr`: every route is rendered to HTML at build time and hydrated in the browser
 - Advanced filtering: keyword search, purpose, type, city, area, price range, beds, baths, size, "built in or after", furnished, and multi-select amenities that must all match
-- Algolia keyword search (optional, see below) with a local fallback
+- Keyword search through the API, with the other filters and the sort running in the browser
 - Image optimization: 480w and 980w WebP for every photo with `srcset`/`sizes`, explicit width and height, lazy loading, high priority hero
-- HttpClient + RxJS ~7.8 for the JSON data files
+- **Tailwind CSS 4** utilities for every page, with **Sass** tokens: `src/styles/_tokens.scss` holds the palette, spacing, type and breakpoints as Sass variables and emits both the CSS custom properties and the Tailwind theme. No preflight, so nothing resets the design
+- **ASP.NET Core 11 API** (`api/`) with EF Core and PostgreSQL: listings, search, facets, saved listings, Swagger at `/swagger`
 - Path routing (real URLs such as `/properties/12`); old `#/` links redirect
 - Leaflet ^1.9.4 with OpenStreetMap tiles, loaded lazily in the browser only
 - Nominatim (OpenStreetMap) for live area search and reverse geocoding
-- localStorage for saved listings and compare
+- Saved listings live in PostgreSQL, keyed by a per-browser id; compare stays in localStorage
 
 ## Run, build and test
 
