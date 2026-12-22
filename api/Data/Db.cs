@@ -12,7 +12,19 @@ public static class Db
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
         await db.Database.ExecuteSqlRawAsync($"CREATE SCHEMA IF NOT EXISTS {AppDbContext.Schema}");
-        await db.Database.EnsureCreatedAsync();
+
+        // EnsureCreated skips a database that already holds other schemas (this instance also has
+        // public, taskpro and novadash), so the tables are created from the model script instead.
+        var tables = await db.Database
+            .SqlQueryRaw<int>($"SELECT count(*)::int AS \"Value\" FROM information_schema.tables WHERE table_schema = '{AppDbContext.Schema}'")
+            .FirstAsync();
+        if (tables == 0)
+        {
+            var script = db.Database.GenerateCreateScript();
+            var ddl = string.Join('\n', script.Split('\n').Where(l => !l.TrimStart().StartsWith("CREATE SCHEMA")));
+            await db.Database.ExecuteSqlRawAsync(ddl);
+            log.LogInformation("Created the {Schema} schema tables", AppDbContext.Schema);
+        }
 
         if (await db.Listings.AnyAsync()) return;
 
