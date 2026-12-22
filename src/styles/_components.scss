@@ -1,3 +1,6 @@
+// The design-system classes. Breakpoints come from the token mixins.
+@use 'tokens' as *;
+
 @layer components {
 /* ---------- layout ---------- */
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
@@ -101,9 +104,9 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px;cursor:point
 
 /* ---------- grid helpers ---------- */
 .grid-cards{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:600px){.grid-cards{grid-template-columns:repeat(2,1fr);gap:20px}}
-@media(min-width:1000px){.grid-cards{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1500px){.grid-cards{grid-template-columns:repeat(4,1fr)}}
+@include up($bp-sm){.grid-cards{grid-template-columns:repeat(2,1fr);gap:20px}}
+@include up($bp-lg){.grid-cards{grid-template-columns:repeat(3,1fr)}}
+@include up($bp-2xl){.grid-cards{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1000px) and (max-width:1499px){.grid-cards.four > *:nth-child(n+4){display:none}}
 
 /* ---------- misc ---------- */
@@ -116,18 +119,18 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px;cursor:point
 .link{color:var(--acc-2);text-decoration:underline;text-underline-offset:3px}
 .link:hover{color:#fff}
 
-@media(min-width:720px){
+@include up($bp-md){
     body{font-size:16px}
 }
-@media(min-width:1100px){
+@include up($bp-xl){
     body{font-size:16.5px}
   .page{padding-block:44px 88px}
   .section-head{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
 }
-@media(min-width:1900px){
+@include up($bp-3xl){
     body{font-size:17px}
 }
-@media(min-width:2400px){
+@include up($bp-4xl){
     body{font-size:17.5px}
   .display{font-size:88px}
   .h2{font-size:52px}
