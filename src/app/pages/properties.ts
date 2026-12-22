@@ -11,28 +11,32 @@ import { LeafletNs, loadLeaflet, makeMap, pin } from '../core/map';
 
 let visited = false;
 
+const FILTERS = 'card mt-[10px] p-[16px] min-[900px]:mt-0 min-[900px]:p-[18px]';
+const SEG_BTN = 'cursor-pointer rounded-[999px] border-0 bg-transparent px-[12px] py-[8px] text-[12.5px] font-bold whitespace-nowrap text-mut [transition:background_.2s,color_.2s] hover:text-white [&.on]:bg-[linear-gradient(135deg,#ffbf47,#f5a623)] [&.on]:text-[#16203c]';
+const PAGER_BTN = 'grid h-[40px] min-w-[40px] cursor-pointer place-items-center rounded-[10px] border border-line bg-card px-[10px] text-[13.5px] font-bold text-[#dfe6ff] [transition:border-color_.2s,background_.2s] enabled:hover:border-acc enabled:hover:bg-[#1b2a6b] disabled:cursor-not-allowed disabled:opacity-[.35] [&.on]:border-acc [&.on]:bg-[linear-gradient(135deg,#ffbf47,#f5a623)] [&.on]:text-[#16203c]';
+
 @Component({
   selector: 'app-properties',
   imports: [FormsModule, Card],
   template: `
   <div class="wrap page">
-    <header class="phead">
+    <header class="mb-[22px]">
       <p class="kicker">Search</p>
-      <h1 class="h2">Every listing, in one place</h1>
-      <p class="lede">Eight filters, five sorts and a map. Everything runs on the sample dataset of {{ total() }} listings; maps and area search are live OpenStreetMap.</p>
+      <h1 class="h2 mt-[10px]">Every listing, in one place</h1>
+      <p class="lede max-w-[62ch] text-[15px] min-[900px]:text-[16px]">Eight filters, five sorts and a map. Everything runs on the sample dataset of {{ total() }} listings; maps and area search are live OpenStreetMap.</p>
     </header>
 
-    <button type="button" class="fbtn" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="filters">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    <button type="button" class="flex w-full cursor-pointer items-center gap-[9px] rounded-[var(--r)] border border-line bg-card px-[16px] py-[13px] text-[14px] font-bold text-white min-[900px]:hidden" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="filters">
+      <svg class="h-[17px] w-[17px] text-acc-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       Filters
-      @if(activeCount()){<i class="badge">{{ activeCount() }}</i>}
-      <span class="chev" [class.up]="open()" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      @if(activeCount()){<i class="rounded-[999px] border border-[rgba(245,166,35,.45)] bg-[rgba(245,166,35,.22)] px-[7px] py-[1px] text-[11px] font-extrabold text-acc-2 not-italic">{{ activeCount() }}</i>}
+      <span class="ml-auto text-mut [transition:transform_.25s] [&.up]:rotate-180" [class.up]="open()" aria-hidden="true">
+        <svg class="h-[16px] w-[16px] text-mut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </span>
     </button>
 
-    <form class="filters card" id="filters" [class.closed]="!open()" (submit)="$event.preventDefault()">
-      <div class="fgrid">
+    <form id="filters" [class]="filtersClass()" (submit)="$event.preventDefault()">
+      <div class="grid grid-cols-2 gap-[12px] min-[600px]:grid-cols-3 min-[900px]:grid-cols-4 min-[900px]:gap-[14px] min-[1200px]:grid-cols-5">
         <label class="field">
           <span>Purpose</span>
           <select [ngModel]="purpose()" (ngModelChange)="set(purpose, $event)" name="p">
@@ -46,21 +50,21 @@ let visited = false;
             @for(t of types(); track t){<option [value]="t">{{ label(t) }}</option>}
           </select>
         </label>
-        <label class="field wide">
+        <label class="field col-span-full min-[900px]:col-auto">
           <span>City</span>
           <select [ngModel]="city()" (ngModelChange)="set(city, $event)" name="c">
             <option value="">All cities</option>
             @for(c of cities(); track c){<option [value]="c">{{ c }}</option>}
           </select>
         </label>
-        <label class="field loc">
+        <label class="field col-span-full min-[900px]:col-span-2">
           <span>Area (OpenStreetMap)</span>
           <input [ngModel]="area()" (ngModelChange)="onArea($event)" name="a" placeholder="e.g. New Cairo" autocomplete="off"
                  [attr.aria-expanded]="sugg().length > 0" aria-autocomplete="list">
-          @if(loadingArea()){<i class="hint"><span class="dot"></span> Searching OpenStreetMap…</i>}
+          @if(loadingArea()){<i class="mt-[5px] flex items-center gap-[7px] text-[11.5px] text-mut not-italic"><span class="dot"></span> Searching OpenStreetMap…</i>}
           @if(sugg().length){
-            <ul class="sugg" role="listbox">
-              @for(s of sugg(); track s.display_name){<li><button type="button" (click)="pick(s)">{{ s.display_name }}</button></li>}
+            <ul class="absolute top-[calc(100%+6px)] right-0 left-0 z-[60] max-h-[240px] overflow-auto rounded-[var(--r-sm)] border border-line bg-[#16203c] shadow-[0_20px_40px_rgba(0,0,0,.6)]" role="listbox">
+              @for(s of sugg(); track s.display_name){<li class="[&+li]:border-t [&+li]:border-line"><button type="button" class="block w-full cursor-pointer border-0 bg-transparent px-[13px] py-[11px] text-left text-[13px] leading-[1.4] text-[#dfe6ff] hover:bg-[rgba(245,166,35,.16)] hover:text-white" (click)="pick(s)">{{ s.display_name }}</button></li>}
             </ul>
           }
         </label>
@@ -91,60 +95,60 @@ let visited = false;
           <input type="number" [ngModel]="size()" (ngModelChange)="set(size, $event)" name="s" min="0" placeholder="0">
         </label>
       </div>
-      <div class="adv">
-        <label class="field kw">
+      <div class="mt-[14px] grid gap-[12px] border-t border-line pt-[14px] min-[900px]:grid-cols-[1fr_200px] min-[900px]:items-end">
+        <label class="field">
           <span>Keyword</span>
           <input type="search" [ngModel]="q()" (ngModelChange)="set(q, $event)" name="kw" placeholder="Title, area or amenity" autocomplete="off">
         </label>
-        <label class="field yr">
+        <label class="field">
           <span>Built in or after</span>
           <select [ngModel]="year()" (ngModelChange)="set(year, $event)" name="yr">
             <option [ngValue]="null">Any year</option>
             @for(y of years(); track y){<option [ngValue]="y">{{ y }}</option>}
           </select>
         </label>
-        <fieldset class="am">
-          <legend>Must have all of</legend>
+        <fieldset class="min-w-0 border-0 min-[900px]:col-span-full">
+          <legend class="mb-[8px] text-[10.5px] font-extrabold tracking-[.16em] text-mut uppercase">Must have all of</legend>
           <div class="chips">
             @for(a of amenityOptions(); track a){
-              <button type="button" class="chip" [class.on]="amenities().includes(a)" (click)="st.toggleAmenity(a)" [attr.aria-pressed]="amenities().includes(a)">{{ a }}</button>
+              <button type="button" class="chip cursor-pointer" [class.on]="amenities().includes(a)" (click)="st.toggleAmenity(a)" [attr.aria-pressed]="amenities().includes(a)">{{ a }}</button>
             }
           </div>
         </fieldset>
       </div>
-      <div class="factions">
-        <label class="check">
+      <div class="mt-[14px] flex flex-wrap items-center gap-[12px] border-t border-line pt-[14px]">
+        <label class="mr-auto flex cursor-pointer items-center gap-[9px] text-[13.5px] text-[#dfe6ff]">
           <input type="checkbox" [ngModel]="furn()" (ngModelChange)="set(furn, $event)" name="f">
           <span>Furnished only</span>
         </label>
-        <p class="fcount"><b>{{ shown().length }}</b> {{ shown().length === 1 ? 'match' : 'matches' }}</p>
+        <p class="text-[13px] text-mut"><b class="text-white">{{ shown().length }}</b> {{ shown().length === 1 ? 'match' : 'matches' }}</p>
         <button type="button" class="btn btn-quiet btn-sm" (click)="reset()" [disabled]="!activeCount()">Clear all filters</button>
       </div>
     </form>
 
     @if(activeChips().length){
-      <div class="chips active">
+      <div class="mt-[12px] flex flex-wrap gap-[8px]">
         @for(c of activeChips(); track c.k){
-          <span class="chip on">{{ c.t }}<button type="button" (click)="clear(c.k)" [attr.aria-label]="'Remove filter ' + c.t">×</button></span>
+          <span class="chip on bg-[rgba(245,166,35,.14)]">{{ c.t }}<button type="button" (click)="clear(c.k)" [attr.aria-label]="'Remove filter ' + c.t">×</button></span>
         }
       </div>
     }
 
-    <div class="toolbar">
-      <p class="count">
+    <div class="mt-[18px] mb-[14px] flex flex-wrap items-center justify-between gap-[12px] border-b border-line pb-[14px]">
+      <p class="text-[13.5px] text-mut">
         @if(!st.data()){<span class="loading-note"><span class="dot"></span> Loading listings…</span>}
-        @else {<b>{{ shown().length }}</b> of {{ total() }} properties@if(shown().length){<span class="range"> · {{ from() + 1 }}–{{ to() }}</span>}}
+        @else {<b class="text-white">{{ shown().length }}</b> of {{ total() }} properties@if(shown().length){<span class="text-[#6f6f7b]"> · {{ from() + 1 }}–{{ to() }}</span>}}
       </p>
 
-      <div class="tools">
-        <div class="seg" role="group" aria-label="View">
-          <button type="button" [class.on]="view()==='grid'" (click)="setView('grid')" [attr.aria-pressed]="view()==='grid'">Grid</button>
-          <button type="button" [class.on]="view()==='split'" (click)="setView('split')" [attr.aria-pressed]="view()==='split'">Grid + map</button>
-          <button type="button" [class.on]="view()==='map'" (click)="setView('map')" [attr.aria-pressed]="view()==='map'">Map</button>
+      <div class="flex flex-wrap items-center gap-[10px]">
+        <div class="inline-flex rounded-[999px] border border-line bg-[#0d1650] p-[3px]" role="group" aria-label="View">
+          <button type="button" [class]="segBtn" [class.on]="view()==='grid'" (click)="setView('grid')" [attr.aria-pressed]="view()==='grid'">Grid</button>
+          <button type="button" [class]="segBtn" [class.on]="view()==='split'" (click)="setView('split')" [attr.aria-pressed]="view()==='split'">Grid + map</button>
+          <button type="button" [class]="segBtn" [class.on]="view()==='map'" (click)="setView('map')" [attr.aria-pressed]="view()==='map'">Map</button>
         </div>
-        <label class="sortsel">
+        <label class="inline-flex items-center gap-[8px] text-[12px] font-bold tracking-[.1em] text-mut uppercase">
           <span>Sort</span>
-          <select [ngModel]="sort()" (ngModelChange)="set(sort, $event)" name="so" aria-label="Sort results">
+          <select class="w-auto min-w-[170px] px-[12px] py-[9px] pr-[34px] text-[13px] font-semibold tracking-normal normal-case" [ngModel]="sort()" (ngModelChange)="set(sort, $event)" name="so" aria-label="Sort results">
             <option value="new">Newest build</option>
             <option value="pa">Price: low to high</option>
             <option value="pd">Price: high to low</option>
@@ -155,17 +159,17 @@ let visited = false;
       </div>
     </div>
 
-    <div class="layout" [class.grid-only]="view()==='grid'" [class.map-only]="view()==='map'">
-      <div class="list">
-        <div class="grid-cards">
-          @if(!st.data()){ @for(i of [1,2,3,4,5,6]; track i){<div class="skel cs"></div>} }
+    <div class="grid items-start gap-[22px] min-[900px]:grid-cols-[1.15fr_.85fr] min-[900px]:[&.grid-only]:grid-cols-1 min-[900px]:[&.map-only]:grid-cols-1" [class.grid-only]="view()==='grid'" [class.map-only]="view()==='map'">
+      <div [class.hidden]="view()==='map'">
+        <div [class]="gridClass()">
+          @if(!st.data()){ @for(i of [1,2,3,4,5,6]; track i){<div class="skel h-[320px]"></div>} }
           @else {
             @for(p of pageItems(); track p.id){<app-card [p]="p"/>}
             @empty {
-              <div class="empty">
-                <span class="eico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
+              <div class="col-span-full flex flex-col items-center gap-[10px] rounded-[var(--r-lg)] border border-dashed border-line p-[48px_20px] text-center">
+                <span class="grid h-[46px] w-[46px] place-items-center rounded-[50%] border border-line bg-[rgba(245,166,35,.1)] text-acc-2" aria-hidden="true"><svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
                 <h3 class="h3">No listings match those filters</h3>
-                <p>Try widening the price range, or clear the area search.</p>
+                <p class="max-w-[34ch] text-[14px] text-mut">Try widening the price range, or clear the area search.</p>
                 <button type="button" class="btn btn-ghost btn-sm" (click)="reset()">Clear all filters</button>
               </div>
             }
@@ -173,122 +177,35 @@ let visited = false;
         </div>
 
         @if(pages() > 1){
-          <nav class="pager" aria-label="Pagination">
-            <button type="button" (click)="go(page() - 1)" [disabled]="page() === 1" aria-label="Previous page">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m14 6-6 6 6 6"/></svg>
+          <nav class="mt-[24px] flex flex-wrap items-center gap-[6px]" aria-label="Pagination">
+            <button type="button" [class]="pagerBtn" (click)="go(page() - 1)" [disabled]="page() === 1" aria-label="Previous page">
+              <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m14 6-6 6 6 6"/></svg>
             </button>
             @for(n of pageNums(); track n){
-              <button type="button" [class.on]="n === page()" (click)="go(n)" [attr.aria-current]="n === page() ? 'page' : null">{{ n }}</button>
+              <button type="button" [class]="pagerBtn" [class.on]="n === page()" (click)="go(n)" [attr.aria-current]="n === page() ? 'page' : null">{{ n }}</button>
             }
-            <button type="button" (click)="go(page() + 1)" [disabled]="page() === pages()" aria-label="Next page">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg>
+            <button type="button" [class]="pagerBtn" (click)="go(page() + 1)" [disabled]="page() === pages()" aria-label="Next page">
+              <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg>
             </button>
           </nav>
         }
 
-        <p class="small muted note">Sample listings written for this demo; prices and descriptions are not real. Map tiles, pins and the area search are live OpenStreetMap data.</p>
+        <p class="small mt-[20px] text-mut">Sample listings written for this demo; prices and descriptions are not real. Map tiles, pins and the area search are live OpenStreetMap data.</p>
       </div>
 
-      <aside class="mapwrap" [class.hide]="view()==='grid'">
-        <div class="maphead">
+      <aside class="hidden min-[900px]:sticky min-[900px]:top-[88px] min-[900px]:block [&.hide]:hidden" [class.hide]="view()==='grid'">
+        <div class="flex items-center justify-between px-[2px] pb-[8px] text-[12px] text-mut">
           <span>{{ shown().length }} on the map</span>
-          @if(center()){<button type="button" (click)="clearArea()">Clear area</button>}
+          @if(center()){<button type="button" class="cursor-pointer border-0 bg-transparent text-[12px] font-bold text-acc-2 underline underline-offset-[3px]" (click)="clearArea()">Clear area</button>}
         </div>
-        <div #map class="map"></div>
+        <div #map [class]="mapClass()"></div>
       </aside>
     </div>
-  </div>`,
-  styles: [`
-  .phead{margin-bottom:22px}
-  .phead h1{margin:10px 0 0}
-  .phead .lede{font-size:15px;max-width:62ch}
-
-  .fbtn{display:flex;align-items:center;gap:9px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer;color:#fff}
-  .fbtn svg{width:17px;height:17px;color:var(--acc-2)}
-  .fbtn .badge{font-style:normal;background:rgba(245,166,35,.22);border:1px solid rgba(245,166,35,.45);color:var(--acc-2);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
-  .fbtn .chev{margin-left:auto;color:var(--mut);transition:transform .25s}
-  .fbtn .chev svg{width:16px;height:16px;color:var(--mut)}
-  .fbtn .chev.up{transform:rotate(180deg)}
-
-  .filters{padding:16px;margin-top:10px}
-  .filters.closed{display:none}
-  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .fgrid .loc,.fgrid .wide{grid-column:1/-1}
-  .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#dfe6ff;cursor:pointer;margin-right:auto}
-  .adv{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-  .am{border:0;min-width:0}
-  .am legend{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-  .am .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .am .chip{cursor:pointer;font-family:inherit}
-  @media(min-width:900px){.adv{grid-template-columns:1fr 200px;align-items:end}.am{grid-column:1/-1}}
-  .factions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-  .fcount{font-size:13px;color:var(--mut)}
-  .fcount b{color:#fff}
-
-  .sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:#16203c;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 20px 40px rgba(0,0,0,.6);max-height:240px;overflow:auto}
-  .sugg li + li{border-top:1px solid var(--line)}
-  .sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 13px;font-size:13px;color:#dfe6ff;cursor:pointer;line-height:1.4}
-  .sugg button:hover{background:rgba(245,166,35,.16);color:#fff}
-  .hint{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);margin-top:5px;font-style:normal}
-
-  .active{margin-top:12px}
-  .active .chip{background:rgba(245,166,35,.14)}
-
-  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .count{font-size:13.5px;color:var(--mut)}
-  .count b{color:#fff}
-  .range{color:#6f6f7b}
-  .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .seg{display:inline-flex;background:#0d1650;border:1px solid var(--line);border-radius:var(--pill);padding:3px}
-  .seg button{border:0;background:none;color:var(--mut);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:var(--pill);cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
-  .seg button:hover{color:#fff}
-  .seg button.on{background:linear-gradient(135deg,#ffbf47,#f5a623);color:#16203c}
-  .sortsel{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-  .sortsel select{width:auto;min-width:170px;padding:9px 34px 9px 12px;font-size:13px;text-transform:none;letter-spacing:0;font-weight:600}
-
-  .layout{display:grid;gap:22px;align-items:start}
-  .cs{height:320px}
-  .mapwrap{display:none}
-  .mapwrap.hide{display:none}
-  .layout.map-only .list{display:none}
-  .layout.map-only .mapwrap{display:block}
-  .layout.map-only .map{height:calc(100vh - 240px);min-height:420px}
-  .maphead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);padding:0 2px 8px}
-  .maphead button{background:none;border:0;color:var(--acc-2);font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .map{height:340px;border-radius:var(--r);border:1px solid var(--line);z-index:0;background:#141c55}
-
-  .empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:48px 20px;border:1px dashed var(--line);border-radius:var(--r-lg)}
-  .empty p{color:var(--mut);font-size:14px;max-width:34ch}
-  .eico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--acc-2);background:rgba(245,166,35,.1)}
-  .eico svg{width:22px;height:22px}
-
-  .pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:24px}
-  .pager button{min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#dfe6ff;font-weight:700;font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
-  .pager button:hover:not(:disabled){border-color:var(--acc);background:#1b2a6b}
-  .pager button.on{background:linear-gradient(135deg,#ffbf47,#f5a623);border-color:var(--acc);color:#16203c}
-  .pager button:disabled{opacity:.35;cursor:not-allowed}
-  .pager svg{width:16px;height:16px}
-  .note{margin-top:20px}
-
-  @media(min-width:600px){.fgrid{grid-template-columns:repeat(3,1fr)}}
-  @media(min-width:900px){
-    .fbtn{display:none}
-    .filters.closed{display:block}
-    .filters{padding:18px;margin-top:0}
-    .fgrid{grid-template-columns:repeat(4,1fr);gap:14px}
-    .fgrid .loc{grid-column:span 2}
-    .fgrid .wide{grid-column:auto}
-    .mapwrap{display:block;position:sticky;top:88px}
-    .layout.grid-only{grid-template-columns:1fr}
-    .layout{grid-template-columns:1.15fr .85fr}
-    .layout.map-only{grid-template-columns:1fr}
-    .map{height:min(72vh,720px)}
-    .phead .lede{font-size:16px}
-  }
-  @media(min-width:900px){.layout:not(.grid-only) .grid-cards{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:1200px){.fgrid{grid-template-columns:repeat(5,1fr)}.check{grid-column:auto}}`]
+  </div>`
 })
 export class Properties implements AfterViewInit, OnDestroy {
+  protected readonly segBtn = SEG_BTN;
+  protected readonly pagerBtn = PAGER_BTN;
   private api = inject(Api);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -319,6 +236,14 @@ export class Properties implements AfterViewInit, OnDestroy {
   private sub?: Subscription;
   private urlSub?: Subscription;
   label = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  /** The filter panel is collapsible under 900px and always open above it. */
+  filtersClass = () => `${FILTERS}${this.open() ? '' : ' hidden'} min-[900px]:block`;
+  /** Grid + map view drops the card grid to two columns above 900px. */
+  gridClass = () => `grid-cards${this.view() === 'grid' ? '' : ' min-[900px]:grid-cols-2'}`;
+  mapClass = () => this.view() === 'map'
+    ? 'z-0 h-[calc(100vh-240px)] min-h-[420px] rounded-[var(--r)] border border-line bg-[#141c55]'
+    : 'z-0 h-[340px] rounded-[var(--r)] border border-line bg-[#141c55] min-[900px]:h-[min(72vh,720px)]';
 
   activeChips = computed(() => {
     const f = this.st.filters();
@@ -361,7 +286,6 @@ export class Properties implements AfterViewInit, OnDestroy {
         return this.api.search(v);
       })).subscribe(r => { this.loadingArea.set(false); this.sugg.set(r); });
 
-    // back/forward and pasted links: apply the URL when it differs from the store
     this.urlSub = this.route.queryParamMap.subscribe(qp => {
       const cur = this.st.toQuery();
       const same = Object.keys(cur).every(k => {
@@ -371,7 +295,6 @@ export class Properties implements AfterViewInit, OnDestroy {
       if (!same) this.st.fromQuery(qp);
     });
 
-    // keep the URL in step with the store so any filtered view can be shared
     effect(() => {
       const q = this.st.toQuery();
       untracked(() => this.router.navigate(['/properties'], { replaceUrl: true, queryParams: q }));
