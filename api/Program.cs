@@ -1,0 +1,53 @@
+using DreamHome.Api.Data;
+using DreamHome.Api.Endpoints;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Render injects postgres://… ; Npgsql wants a key=value string.
+var raw = builder.Configuration.GetConnectionString("Default")
+          ?? Environment.GetEnvironmentVariable("DATABASE_URL")
+          ?? throw new InvalidOperationException("Set DATABASE_URL or ConnectionStrings:Default");
+var connectionString = ToNpgsql(raw);
+
+builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
+    .WithOrigins(
+        "https://dreamhome-ng.vercel.app",
+        "https://dreamhome-ahmed.vercel.app",
+        "http://localhost:4200")
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
+{
+    Title = "DreamHome API",
+    Version = "v1",
+    Description = "Listings, search, filters and saved listings for the DreamHome Angular front end.",
+}));
+
+var app = builder.Build();
+
+app.UseCors();
+app.UseSwagger();
+app.UseSwaggerUI(o => o.SwaggerEndpoint("/swagger/v1/swagger.json", "DreamHome API v1"));
+
+await Db.EnsureAsync(app.Services, app.Logger);
+
+app.MapListingEndpoints();
+app.MapFavouriteEndpoints();
+app.MapMetaEndpoints();
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+
+app.Run();
+
+static string ToNpgsql(string s)
+{
+    if (!s.StartsWith("postgres://") && !s.StartsWith("postgresql://")) return s;
+    var u = new Uri(s);
+    var user = Uri.UnescapeDataString(u.UserInfo.Split(':')[0]);
+    var pass = Uri.UnescapeDataString(u.UserInfo.Split(':').ElementAtOrDefault(1) ?? "");
+    var db = u.AbsolutePath.TrimStart('/');
+    return $"Host={u.Host};Port={(u.Port > 0 ? u.Port : 5432)};Database={db};Username={user};Password={pass};" +
+           $"SSL Mode=Require;Trust Server Certificate=true;Search Path={AppDbContext.Schema},public";
+}
