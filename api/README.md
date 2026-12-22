@@ -1,39 +1,23 @@
 # DreamHome API
 
-ASP.NET Core + EF Core + PostgreSQL. The Angular app reads listings, agents, credits and the
-saved shortlist from here instead of from `public/data/*.json`.
+ASP.NET Core 11 minimal API backed by Entity Framework Core and PostgreSQL. The Angular app reads listing, agent, and photo-credit data from this service. Saved listings are stored by a browser-generated client ID.
 
-- Schema: `dreamhome` (a separate schema on the shared Render Postgres instance)
-- Seed: 60 listings, 6 agents, 60 photo credits, loaded on first start
-- Swagger UI: `/swagger`
+## Endpoint groups
 
-## Endpoints
+- `/api/listings`: search, filters, sorting, paging, details, and similar listings
+- `/api/facets`: filter values and counts
+- `/api/agents` and `/api/credits`: reference data
+- `/api/favourites`: list, save, remove, and clear a browser's saved listings
+- `/api/health`: service and row-count check
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/listings` | search, filters, sort, paging |
-| GET | `/api/listings/{id}` | one listing |
-| GET | `/api/listings/{id}/similar` | close matches |
-| GET | `/api/facets` | filter options (types, cities, amenities, years) |
-| GET | `/api/agents` | listing desks |
-| GET | `/api/credits` | photo credits |
-| GET | `/api/favourites?clientId=` | shortlist for one browser |
-| POST | `/api/favourites` | save a listing |
-| DELETE | `/api/favourites/{listingId}?clientId=` | remove one |
-| DELETE | `/api/favourites?clientId=` | clear the shortlist |
-| GET | `/api/health` | status and row counts |
-
-`/api/listings` query parameters: `q`, `purpose`, `type`, `city`, `area`, `min`, `max`, `beds`,
-`baths`, `size`, `year`, `furn`, `am` (repeatable), `sort` (`new`/`pa`/`pd`/`sd`/`bd`), `page`,
-`pageSize`, `lat`, `lng`, `radiusKm`.
+The listing search accepts keyword, purpose, type, city, area, price, beds, baths, size, year, furnishing, amenities, sorting, paging, and optional distance filters.
 
 ## Run locally
 
+Requirements: .NET SDK 11 and a PostgreSQL database. Set `DATABASE_URL` to the local database connection string, then run from the repository root:
+
 ```bash
-export DATABASE_URL='postgres://user:pass@host/db'
 dotnet run --project api
 ```
 
-## Deploy
-
-Docker (see `Dockerfile` at the repo root). Set `DATABASE_URL` from the Render Postgres instance.
+The service creates its schema and loads the sample listings, agents, and photo credits on first start. Do not commit database credentials.
