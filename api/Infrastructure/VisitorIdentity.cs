@@ -47,7 +47,9 @@ public static class VisitorIdentity
                 ctx.Response.Cookies.Append(CookieName, Sign(id), new CookieOptions
                 {
                     HttpOnly = true,
-                    Secure = ctx.Request.IsHttps,
+                    // The API is HTTPS-only in production; Secure costs nothing and closes a
+                    // downgrade path.
+                    Secure = ctx.Request.IsHttps || !ctx.Request.Host.Host.Contains("localhost", StringComparison.OrdinalIgnoreCase),
                     SameSite = SameSiteMode.Lax,
                     Path = "/",
                     MaxAge = TimeSpan.FromDays(30),
