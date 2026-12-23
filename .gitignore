@@ -46,3 +46,5 @@ Thumbs.db
 # .NET
 api/bin/
 api/obj/
+.vercel
+.env*
