@@ -30,7 +30,7 @@ public static class Favourites
         g.MapPost("", async (AppDbContext db, FavouriteRequest body, HttpContext http) =>
         {
             var clientId = http.VisitorId();
-            if (!await db.Listings.AnyAsync(l => l.Id == body.ListingId)) return Results.NotFound(new { error = "listing not found" });
+            if (!await db.Listings.AnyAsync(l => l.Id == body.ListingId)) return Results.Problem(detail: "That listing does not exist.", statusCode: StatusCodes.Status404NotFound, title: "Not found");
             var exists = await db.Favourites.AnyAsync(f => f.ClientId == clientId && f.ListingId == body.ListingId);
             if (!exists)
             {
