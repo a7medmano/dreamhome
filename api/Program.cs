@@ -11,11 +11,13 @@ var raw = builder.Configuration.GetConnectionString("Default")
 var connectionString = ToNpgsql(raw);
 
 builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
+// Only the deployed front ends may call this API from a browser. CORS_ORIGINS replaces the list.
+var corsOrigins = (Environment.GetEnvironmentVariable("CORS_ORIGINS")
+                   ?? builder.Configuration["Cors:Origins"]
+                   ?? "https://dreamhome-ng.vercel.app,https://dreamhome-ahmed.vercel.app,http://localhost:4200")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
-    .WithOrigins(
-        "https://dreamhome-ng.vercel.app",
-        "https://dreamhome-ahmed.vercel.app",
-        "http://localhost:4200")
+    .WithOrigins(corsOrigins)
     .AllowAnyHeader()
     .AllowAnyMethod()));
 builder.Services.AddEndpointsApiExplorer();
@@ -27,6 +29,20 @@ builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
 }));
 
 var app = builder.Build();
+
+// Response headers every browser should see on every answer. The API returns JSON, so the
+// content policy can be strict; Swagger UI only runs in development and is not affected.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["Referrer-Policy"] = "no-referrer";
+    headers["X-Frame-Options"] = "DENY";
+    headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+    if (!app.Environment.IsDevelopment())
+        headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+    await next();
+});
 
 app.UseCors();
 if (app.Environment.IsDevelopment())
