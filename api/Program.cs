@@ -29,15 +29,19 @@ builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
 var app = builder.Build();
 
 app.UseCors();
-app.UseSwagger();
-app.UseSwaggerUI(o => o.SwaggerEndpoint("/swagger/v1/swagger.json", "DreamHome API v1"));
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(o => o.SwaggerEndpoint("/swagger/v1/swagger.json", "DreamHome API v1"));
+}
 
 await Db.EnsureAsync(app.Services, app.Logger);
 
 app.MapListingEndpoints();
 app.MapFavouriteEndpoints();
 app.MapMetaEndpoints();
-app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+if (app.Environment.IsDevelopment())
+    app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 app.Run();
 
