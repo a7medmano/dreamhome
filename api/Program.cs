@@ -1,5 +1,6 @@
 using DreamHome.Api.Data;
 using DreamHome.Api.Endpoints;
+using DreamHome.Api.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,7 +29,15 @@ builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
     Description = "Listings, search, filters and saved listings for the DreamHome Angular front end.",
 }));
 
+// Problem documents for every failure, including the ones no endpoint writes by hand.
+builder.Services.AddProblemResponses();
+
 var app = builder.Build();
+
+// First in the pipeline: HEAD behaves like GET, control characters are refused, every failure
+// leaves as a problem document. UseRouting is explicit so those run before route matching.
+app.UseProblemResponses();
+app.UseRouting();
 
 // Response headers every browser should see on every answer. The API returns JSON, so the
 // content policy can be strict; Swagger UI only runs in development and is not affected.
@@ -56,6 +65,14 @@ await Db.EnsureAsync(app.Services, app.Logger);
 app.MapListingEndpoints();
 app.MapFavouriteEndpoints();
 app.MapMetaEndpoints();
+
+// Unknown routes answer with a problem document too, so a client never gets an empty body.
+app.MapFallback((HttpContext ctx) => Results.Problem(
+    title: "Not found",
+    detail: $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
+    statusCode: StatusCodes.Status404NotFound,
+    instance: ctx.Request.Path,
+    extensions: new Dictionary<string, object?> { ["traceId"] = ctx.TraceIdentifier }));
 if (app.Environment.IsDevelopment())
     app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 

@@ -69,10 +69,15 @@ public static class Listings
                 _ => items.OrderByDescending(x => x.Year).ToList(),
             };
 
-            var page = Math.Max(1, I("page") ?? 1);
+            // A nonsense page number gets an empty page, not page one. The cap keeps the offset
+            // inside a long: 999999999 * 12 used to wrap past int.MaxValue and skip nothing.
+            var page = Math.Clamp(I("page") ?? 1, 1, 100_000);
             var pageSize = Math.Clamp(I("pageSize") ?? 12, 1, 200);
             var total = items.Count;
-            var slice = items.Skip((page - 1) * pageSize).Take(pageSize).Select(ListingDto.From).ToList();
+            var skip = (long)(page - 1) * pageSize;
+            var slice = skip >= total
+                ? new List<ListingDto>()
+                : items.Skip((int)skip).Take(pageSize).Select(ListingDto.From).ToList();
 
             return Results.Ok(new { total, page, pageSize, pages = (int)Math.Ceiling(total / (double)pageSize), items = slice });
         }).WithSummary("Listings with search, filters, sorting and paging");
