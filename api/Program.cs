@@ -32,10 +32,14 @@ builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
 // Problem documents for every failure, including the ones no endpoint writes by hand.
 builder.Services.AddProblemResponses();
 
+// The server issues and signs the visitor identity; nothing the browser invents is trusted.
+VisitorIdentity.Configure(builder.Configuration, LoggerFactory.Create(b => b.AddConsole()).CreateLogger("VisitorIdentity"));
+
 var app = builder.Build();
 
 // First in the pipeline: HEAD behaves like GET, control characters are refused, every failure
 // leaves as a problem document. UseRouting is explicit so those run before route matching.
+app.UseVisitorIdentity();
 app.UseProblemResponses();
 app.UseRouting();
 
