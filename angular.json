@@ -52,6 +52,14 @@
             "outputMode": "static",
             "security": {
               "allowedHosts": []
+            },
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": true
             }
           },
           "configurations": {
