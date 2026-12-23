@@ -1,0 +1,29 @@
+name: regen-lockfile
+
+on:
+  push:
+    branches: [pro/regen-lockfile]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    name: Bring the lockfile back in step with package.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Update the lockfile
+        run: npm install --package-lock-only
+      - name: Commit the result
+        run: |
+          git config user.name "instinct-agent"
+          git config user.email "agent@users.noreply.github.com"
+          printf '%s\n\n%s\n' "chore(deps): the lockfile was pinned to a sass the project no longer asks for [skip ci]" "npm ci refused to install: the lock held sass 2.3.0 while package.json asks for 1.109.0. This rewrites the lock from package.json and nothing else." > /tmp/msg
+          git add package-lock.json
+          git commit -F /tmp/msg
+          git push
