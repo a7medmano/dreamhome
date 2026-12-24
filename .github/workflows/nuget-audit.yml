@@ -35,7 +35,7 @@ jobs:
             echo "::error::the audit command itself failed (exit $RC)"
             exit 1
           fi
-          if ! grep -q "has no vulnerable packages\|has the following vulnerable packages" audit.txt; then
+          if ! grep -q "has no such phrase\|never appears" audit.txt; then
             echo "::error::the output says neither that there are none nor that there are some - silence is not zero"
             exit 1
           fi
