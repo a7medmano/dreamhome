@@ -38,7 +38,7 @@ public static class Favourites
                 await db.SaveChangesAsync();
             }
             return Results.Ok(new { saved = true, listingId = body.ListingId });
-        }).WithSummary("Save a listing");
+        }).RequireRateLimiting("writes").WithSummary("Save a listing");
 
         g.MapDelete("/{listingId:int}", async (AppDbContext db, int listingId, HttpContext http) =>
         {
@@ -50,7 +50,7 @@ public static class Favourites
                 await db.SaveChangesAsync();
             }
             return Results.Ok(new { saved = false, listingId });
-        }).WithSummary("Remove a saved listing");
+        }).RequireRateLimiting("writes").WithSummary("Remove a saved listing");
 
         g.MapDelete("", async (AppDbContext db, HttpContext http) =>
         {
@@ -59,7 +59,7 @@ public static class Favourites
             db.Favourites.RemoveRange(rows);
             await db.SaveChangesAsync();
             return Results.Ok(new { cleared = rows.Count });
-        }).WithSummary("Clear the shortlist");
+        }).RequireRateLimiting("writes").WithSummary("Clear the shortlist");
     }
 
     public record FavouriteRequest(string ClientId, int ListingId);

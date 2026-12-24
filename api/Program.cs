@@ -1,3 +1,4 @@
+using System.Threading.RateLimiting;
 using DreamHome.Api.Data;
 using DreamHome.Api.Endpoints;
 using DreamHome.Api.Infrastructure;
@@ -35,6 +36,30 @@ builder.Services.AddProblemResponses();
 // The server issues and signs the visitor identity; nothing the browser invents is trusted.
 VisitorIdentity.Configure(builder.Configuration, LoggerFactory.Create(b => b.AddConsole()).CreateLogger("VisitorIdentity"));
 
+// A write here is a person saving a listing or unsaving it: a handful a minute at most. Past twenty
+// it is a script. The partition is the signed visitor id, which the caller cannot forge, with the
+// caller's address as the fallback for a request that arrives without a cookie.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        // A refusal that says when to come back is the difference between a retry and a bug report.
+        if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+            context.HttpContext.Response.Headers.RetryAfter =
+                ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        await ErrorHandling.WriteProblem(context.HttpContext, StatusCodes.Status429TooManyRequests,
+            "Too many writes", "Too many saves from this visitor. Wait a moment and try again.");
+    };
+    options.AddPolicy("writes", context => RateLimitPartition.GetFixedWindowLimiter(
+        CallerAddress.Of(context), _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 20,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        }));
+});
+
 var app = builder.Build();
 
 // First in the pipeline: HEAD behaves like GET, control characters are refused, every failure
@@ -58,6 +83,7 @@ app.Use(async (context, next) =>
 });
 
 app.UseCors();
+app.UseRateLimiter();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
