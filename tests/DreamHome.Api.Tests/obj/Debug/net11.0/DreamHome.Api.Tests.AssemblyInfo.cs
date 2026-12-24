@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DreamHome.Api.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1216fbad06c0d8bf77a92e06b4f8ccc7241c5b10")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+df9fd0eb1c9d6c6fd58cfc900561185072c4cc6d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DreamHome.Api.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DreamHome.Api.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
