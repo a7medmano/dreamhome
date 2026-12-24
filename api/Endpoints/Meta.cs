@@ -19,11 +19,7 @@ public static class Meta
                 .Select(c => new { c.File, c.Title, c.Artist, c.License, c.Url }).ToListAsync()))
             .WithSummary("Photo credits");
 
-        g.MapGet("/health", async (AppDbContext db) =>
-        {
-            var listings = await db.Listings.CountAsync();
-            var favourites = await db.Favourites.CountAsync();
-            return Results.Ok(new { status = "ok", schema = AppDbContext.Schema, listings, favourites });
-        }).WithSummary("Health and row counts");
+        // /health and /api/health are mapped by HealthEndpoints, which asks the database instead of
+        // counting rows: a second handler on /api/health is an AmbiguousMatchException, not a merge.
     }
 }

@@ -1,9 +1,13 @@
 using System.Net;
+using DreamHome.Api.Data;
+using DreamHome.Api.Endpoints;
 using DreamHome.Api.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xunit;
@@ -128,5 +132,43 @@ public sealed class HealthAndRequestIdTests
         var id = response.Headers.GetValues(RequestId.Header).Single();
         Assert.NotEqual("abc", id);
         Assert.Matches("^[A-Za-z0-9._:-]{8,128}$", id);
+    }
+}
+
+public sealed class RouteUniquenessTests
+{
+    // This is the test the first version of this work was missing. MapHealth maps /health and
+    // /api/health, and Meta already mapped /api/health, so the deployed app answered 500 with
+    // AmbiguousMatchException on the exact path Render's own health check watches. A host that maps
+    // only MapHealth could never have seen it, so this test maps the API's real endpoint groups.
+    [Fact]
+    public async Task The_app_maps_exactly_one_handler_per_health_path()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.Logging.ClearProviders();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddSingleton<IStorageProbe>(new NoProbe());
+        // Registered, never opened: the route table is built at map time, and nothing here sends a query.
+        builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(
+            "Host=127.0.0.1;Port=1;Database=none;Username=none;Password=none;Timeout=1;SSL Mode=Disable"));
+
+        var app = builder.Build();
+        app.MapMetaEndpoints();
+        app.MapHealth("test_schema");
+        await app.StartAsync();
+
+        await using var _ = app;
+        var patterns = app.Services.GetRequiredService<EndpointDataSource>().Endpoints
+            .OfType<RouteEndpoint>()
+            .Select(e => e.RoutePattern.RawText)
+            .ToList();
+
+        Assert.Equal(1, patterns.Count(p => p == "/health"));
+        Assert.Equal(1, patterns.Count(p => p == "/api/health"));
+    }
+
+    private sealed class NoProbe : IStorageProbe
+    {
+        public Task<StorageStatus> CheckAsync(CancellationToken ct) => Task.FromResult(new StorageStatus(true, null, 1));
     }
 }
