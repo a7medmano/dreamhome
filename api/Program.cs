@@ -13,6 +13,8 @@ var raw = builder.Configuration.GetConnectionString("Default")
 var connectionString = ToNpgsql(raw);
 
 builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
+// The health check asks the database directly, so it can tell "awake" from "broken".
+builder.Services.AddSingleton<IStorageProbe>(_ => new NpgsqlStorageProbe(connectionString));
 // Only the deployed front ends may call this API from a browser. CORS_ORIGINS replaces the list.
 var corsOrigins = (Environment.GetEnvironmentVariable("CORS_ORIGINS")
                    ?? builder.Configuration["Cors:Origins"]
@@ -64,6 +66,8 @@ var app = builder.Build();
 
 // First in the pipeline: HEAD behaves like GET, control characters are refused, every failure
 // leaves as a problem document. UseRouting is explicit so those run before route matching.
+// First: every request gets an id, and every answer says what it was.
+app.UseRequestId();
 app.UseVisitorIdentity();
 app.UseProblemResponses();
 app.UseRouting();
@@ -95,6 +99,7 @@ await Db.EnsureAsync(app.Services, app.Logger);
 app.MapListingEndpoints();
 app.MapFavouriteEndpoints();
 app.MapMetaEndpoints();
+app.MapHealth(AppDbContext.Schema);
 
 // Unknown routes answer with a problem document, but a *known* route with the wrong method
 // must keep answering 405 with Allow: a catch-all endpoint shadows the method check, so the
