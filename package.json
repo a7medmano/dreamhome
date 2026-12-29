@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:dist": "node e2e/serve.mjs dist/dreamhome/browser 4312",
-    "e2e": "node e2e/ssr-routing.mjs && node e2e/images.mjs"
+    "e2e": "node e2e/ssr-routing.mjs && node e2e/images.mjs",
+    "e2e:visitor": "node e2e/visitor.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
