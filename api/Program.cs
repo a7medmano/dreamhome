@@ -19,10 +19,14 @@ var corsOrigins = (Environment.GetEnvironmentVariable("CORS_ORIGINS")
                    ?? builder.Configuration["Cors:Origins"]
                    ?? "https://dreamhome-ng.vercel.app,https://dreamhome-ahmed.vercel.app,http://localhost:4200")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+// The front end is on another origin, so the visitor identity cookie is a cross-site credential:
+// without AllowCredentials the browser refuses to store or send it, the rate limit falls back to the
+// caller's address, and two visitors behind one network share one allowance again.
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(corsOrigins)
     .AllowAnyHeader()
-    .AllowAnyMethod()));
+    .AllowAnyMethod()
+    .AllowCredentials()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o => o.SwaggerDoc("v1", new()
 {

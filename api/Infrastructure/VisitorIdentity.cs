@@ -49,13 +49,17 @@ public static class VisitorIdentity
             if (id is null)
             {
                 id = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
+                // The API is HTTPS-only in production; Secure costs nothing and closes a
+                // downgrade path.
+                var secure = ctx.Request.IsHttps || !ctx.Request.Host.Host.Contains("localhost", StringComparison.OrdinalIgnoreCase);
                 ctx.Response.Cookies.Append(CookieName, Sign(id), new CookieOptions
                 {
                     HttpOnly = true,
-                    // The API is HTTPS-only in production; Secure costs nothing and closes a
-                    // downgrade path.
-                    Secure = ctx.Request.IsHttps || !ctx.Request.Host.Host.Contains("localhost", StringComparison.OrdinalIgnoreCase),
-                    SameSite = SameSiteMode.Lax,
+                    Secure = secure,
+                    // The front end is served from another origin, so a Lax cookie would never be
+                    // sent back and the identity the rate limit keys on would not exist. None is
+                    // only allowed on a secure cookie, hence the pair.
+                    SameSite = secure ? SameSiteMode.None : SameSiteMode.Lax,
                     Path = "/",
                     MaxAge = TimeSpan.FromDays(30),
                 });
