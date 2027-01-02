@@ -28,6 +28,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.City);
             e.HasIndex(x => x.Purpose);
             e.HasIndex(x => x.Price);
+            // Every filter row on the search page can filter by type, and the results query does.
+            e.HasIndex(x => x.Type);
         });
 
         b.Entity<Agent>(e =>
