@@ -25,6 +25,14 @@ public static class Db
             await db.Database.ExecuteSqlRawAsync(ddl);
             log.LogInformation("Created the {Schema} schema tables", AppDbContext.Schema);
         }
+        else
+        {
+            // A schema that already exists never re-reads the create script, so an index added to
+            // the model later has to be asked for by name. The name is the one EF puts in the
+            // script, so a fresh database and an old one end up with the same single index.
+            await db.Database.ExecuteSqlRawAsync(
+                $"CREATE INDEX IF NOT EXISTS \"IX_listings_Type\" ON {AppDbContext.Schema}.listings (\"Type\")");
+        }
 
         if (await db.Listings.AnyAsync()) return;
 
